@@ -133,7 +133,7 @@ fun OnboardingPage(
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = null,
+            contentDescription = title,
             modifier = Modifier.size(120.dp),
             tint = CropGuardColors.Primary
         )

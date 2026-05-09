@@ -314,4 +314,26 @@ class AuthRepositoryImpl @Inject constructor(
             )
             .await()
     }
+
+    override suspend fun deleteAccount() {
+        val user = firebaseAuth.currentUser ?: return
+        val userId = user.uid
+
+        try {
+            // 1. Delete Firestore user document
+            firestore.collection("users")
+                .document(userId)
+                .delete()
+                .await()
+            
+            // 2. Delete the user from Firebase Auth
+            user.delete().await()
+            
+            // 3. Perform logout to clear local data
+            logout()
+        } catch (e: Exception) {
+            // If re-authentication is required, user.delete() will throw.
+            throw e
+        }
+    }
 }

@@ -4,17 +4,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,11 +36,14 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 
+import com.cropguard.ai.util.ScreenSecurityConfiner
+
 @Composable
 fun LoginScreen(
     navController: NavHostController,
     viewModel: LoginViewModel = hiltViewModel()
 ) {
+    ScreenSecurityConfiner()
     val state by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     val googleLauncher = rememberLauncherForActivityResult(
@@ -99,6 +94,15 @@ fun LoginScreen(
                     popUpTo(NavRoute.Login.route) { inclusive = true }
                 }
             }
+        },
+        onBiometricClicked = {
+            if (context is androidx.fragment.app.FragmentActivity) {
+                viewModel.onBiometricLoginClicked(context) {
+                    navController.navigate(NavRoute.Home.route) {
+                        popUpTo(NavRoute.Login.route) { inclusive = true }
+                    }
+                }
+            }
         }
     )
 }
@@ -112,7 +116,8 @@ private fun LoginContent(
     onForgotPasswordClicked: () -> Unit,
     onSignUpClicked: () -> Unit,
     onGoogleClicked: () -> Unit,
-    onGuestClicked: () -> Unit
+    onGuestClicked: () -> Unit,
+    onBiometricClicked: () -> Unit
 ) {
     val deviceClass = rememberDeviceClass()
     val screenPadding = deviceClass.screenHorizontalPadding()
@@ -144,14 +149,20 @@ private fun LoginContent(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(text = "\uD83C\uDF3E", style = MaterialTheme.typography.displayMedium)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Eco,
+                        contentDescription = null,
+                        tint = CropGuardColors.Primary,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
                     Text(
-                        text = "Welcome Back",
+                        text = stringResource(R.string.auth_login_title),
                         style = MaterialTheme.typography.headlineMedium,
                         color = CropGuardColors.OnBackground
                     )
                     Text(
-                        text = "Sign in to your CropGuard account",
+                        text = stringResource(R.string.auth_login_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = CropGuardColors.Muted
                     )
@@ -167,14 +178,14 @@ private fun LoginContent(
             CropGuardTextField(
                 value = state.email,
                 onValueChange = onEmailChanged,
-                label = "EMAIL ADDRESS",
+                label = stringResource(R.string.edit_profile_account_email).uppercase(),
                 placeholder = "you@example.com",
                 modifier = Modifier.fillMaxWidth()
             )
             CropGuardTextField(
                 value = state.password,
                 onValueChange = onPasswordChanged,
-                label = "PASSWORD",
+                label = stringResource(R.string.auth_login_button).uppercase(),
                 placeholder = "••••••••",
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth()
@@ -215,12 +226,13 @@ private fun LoginContent(
                 horizontalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = "No account? ",
+                    text = stringResource(R.string.auth_no_account),
                     style = MaterialTheme.typography.bodySmall,
                     color = CropGuardColors.Muted
                 )
+                Spacer(Modifier.padding(horizontal = 2.dp))
                 Text(
-                    text = "Sign Up",
+                    text = stringResource(R.string.auth_register_button),
                     style = MaterialTheme.typography.labelLarge,
                     color = CropGuardColors.GreenXL,
                     modifier = Modifier
@@ -228,27 +240,34 @@ private fun LoginContent(
                         .clickable(onClick = onSignUpClicked)
                 )
             }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(CropGuardShapes.medium)
-                    .background(CropGuardColors.SurfaceVariant)
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(text = "\uD83D\uDC46", style = MaterialTheme.typography.bodyMedium)
-                Column {
-                    Text(
-                        text = "Use Biometrics",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = CropGuardColors.OnBackground
+            if (state.isBiometricAvailable) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(CropGuardShapes.medium)
+                        .background(CropGuardColors.SurfaceVariant)
+                        .clickable { onBiometricClicked() }
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Fingerprint,
+                        contentDescription = null,
+                        tint = CropGuardColors.Primary
                     )
-                    Text(
-                        text = "Sign in with fingerprint",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = CropGuardColors.Muted
-                    )
+                    Column {
+                        Text(
+                            text = stringResource(R.string.auth_biometrics_title),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = CropGuardColors.OnBackground
+                        )
+                        Text(
+                            text = stringResource(R.string.auth_biometrics_subtitle),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = CropGuardColors.Muted
+                        )
+                    }
                 }
             }
                 }

@@ -8,6 +8,8 @@ import com.cropguard.ai.data.local.dao.CommunityDao
 import com.cropguard.ai.data.local.dao.ScanDao
 import com.cropguard.ai.data.local.dao.TreatmentCompletionDao
 import com.cropguard.ai.data.local.dao.UserDao
+import com.cropguard.ai.data.local.DetectionDao
+import com.cropguard.ai.data.local.AchievementDao
 import com.cropguard.ai.data.local.db.CropGuardDatabase
 import dagger.Module
 import dagger.Provides
@@ -78,6 +80,51 @@ private val MIGRATION_5_6 = object : Migration(5, 6) {
     }
 }
 
+private val MIGRATION_6_7 = object : Migration(6, 7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS detections (
+                id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                userId TEXT NOT NULL,
+                imagePath TEXT NOT NULL,
+                diseaseLabel TEXT NOT NULL,
+                displayName TEXT NOT NULL,
+                confidence REAL NOT NULL,
+                isHealthy INTEGER NOT NULL,
+                cropType TEXT NOT NULL,
+                cause TEXT NOT NULL,
+                treatments TEXT NOT NULL,
+                timestamp INTEGER NOT NULL
+            )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS achievements (
+                id TEXT NOT NULL PRIMARY KEY,
+                title TEXT NOT NULL,
+                description TEXT NOT NULL,
+                emoji TEXT NOT NULL,
+                isUnlocked INTEGER NOT NULL DEFAULT 0,
+                unlockedAt INTEGER
+            )
+            """.trimIndent()
+        )
+    }
+}
+
+private val MIGRATION_7_8 = object : Migration(7, 8) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // Add isSynced if not present (defensive check)
+        try {
+            db.execSQL("ALTER TABLE scans ADD COLUMN isSynced INTEGER NOT NULL DEFAULT 0")
+        } catch (e: Exception) {
+            // Column might already exist if dev-testing
+        }
+    }
+}
+
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
@@ -92,6 +139,8 @@ object DatabaseModule {
                 MIGRATION_3_4,
                 MIGRATION_4_5,
                 MIGRATION_5_6,
+                MIGRATION_6_7,
+                MIGRATION_7_8,
             )
             .fallbackToDestructiveMigration()
             .build()
@@ -112,4 +161,12 @@ object DatabaseModule {
     @Singleton
     fun provideTreatmentCompletionDao(db: CropGuardDatabase): TreatmentCompletionDao =
         db.treatmentCompletionDao()
+
+    @Provides
+    @Singleton
+    fun provideDetectionDao(db: CropGuardDatabase): DetectionDao = db.detectionDao()
+
+    @Provides
+    @Singleton
+    fun provideAchievementDao(db: CropGuardDatabase): AchievementDao = db.achievementDao()
 }

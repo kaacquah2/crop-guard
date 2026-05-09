@@ -8,8 +8,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -27,6 +29,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.cropguard.ai.R
 import com.cropguard.ai.domain.model.DetectionResult
+import com.cropguard.ai.domain.usecase.stats.FarmStats
 import com.cropguard.ai.presentation.components.*
 import com.cropguard.ai.presentation.theme.CropGuardColors
 import java.io.File
@@ -44,6 +47,8 @@ fun HomeScreen(
 ) {
     val recentScans by viewModel.recentScans.collectAsState()
     val stats by viewModel.stats.collectAsState()
+    val weatherSummary by viewModel.weatherSummary.collectAsState()
+    val isWeatherLoading by viewModel.isWeatherLoading.collectAsState()
     val tips = stringArrayResource(R.array.daily_tips)
     val dailyTip = tips[viewModel.getDailyTipIndex(tips.size)]
 
@@ -59,6 +64,14 @@ fun HomeScreen(
         ) {
             item {
                 TipCard(tip = dailyTip)
+            }
+
+            item {
+                WeatherCard(
+                    summary = weatherSummary,
+                    isLoading = isWeatherLoading,
+                    onRetry = viewModel::refreshWeather
+                )
             }
 
             item {
@@ -112,7 +125,7 @@ fun HomeTopBar() {
 }
 
 @Composable
-fun FarmHealthCard(stats: StatsSummary, onAchievementsClick: () -> Unit) {
+fun FarmHealthCard(stats: FarmStats, onAchievementsClick: () -> Unit) {
     CropGuardCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -162,7 +175,80 @@ fun FarmHealthCard(stats: StatsSummary, onAchievementsClick: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = CropGuardColors.SurfaceVariant),
             shape = RoundedCornerShape(8.dp)
         ) {
-            Text("🏆 View Achievements", color = CropGuardColors.Primary, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Default.EmojiEvents,
+                    contentDescription = null,
+                    tint = CropGuardColors.Primary
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.home_achievements_button),
+                    color = CropGuardColors.Primary,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun WeatherCard(
+    summary: String?,
+    isLoading: Boolean,
+    onRetry: () -> Unit
+) {
+    CropGuardCard(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Local Weather",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = CropGuardColors.OnBackgroundSecondary
+                )
+                Spacer(Modifier.height(4.dp))
+                if (isLoading) {
+                    Text(
+                        text = "Updating…",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = CropGuardColors.Muted
+                    )
+                } else if (summary != null) {
+                    Text(
+                        text = summary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = CropGuardColors.OnBackground
+                    )
+                } else {
+                    Text(
+                        text = "Weather unavailable",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = CropGuardColors.Muted
+                    )
+                }
+            }
+            
+            if (!isLoading && summary == null) {
+                TextButton(onClick = onRetry) {
+                    Text("Retry", style = MaterialTheme.typography.labelLarge, color = CropGuardColors.Primary)
+                }
+            } else if (!isLoading) {
+                IconButton(onClick = onRetry) {
+                    Icon(
+                        imageVector = androidx.compose.material.icons.filled.Refresh,
+                        contentDescription = "Refresh weather",
+                        tint = CropGuardColors.Muted,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
         }
     }
 }
@@ -171,13 +257,13 @@ fun FarmHealthCard(stats: StatsSummary, onAchievementsClick: () -> Unit) {
 fun TipCard(tip: String) {
     CropGuardCard(
         backgroundColor = CropGuardColors.HealthyBg,
-        borderColor = CropGuardColors.HealthyBorder
+        borderColor = CropGuardColors.Healthy
     ) {
         Column {
             Text(
                 stringResource(R.string.home_todays_tip),
                 style = MaterialTheme.typography.labelLarge,
-                color = CropGuardColors.HealthyBadgeText
+                color = CropGuardColors.Healthy
             )
             Spacer(Modifier.height(4.dp))
             Text(
@@ -256,11 +342,11 @@ fun RecentScanRow(scan: DetectionResult, onClick: () -> Unit) {
     ) {
         AsyncImage(
             model = File(scan.imagePath),
-            contentDescription = null,
+            contentDescription = stringResource(R.string.nav_history),
             modifier = Modifier
                 .size(48.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(CropGuardColors.SurfaceSecondary),
+                .background(CropGuardColors.SurfaceVariant),
             contentScale = ContentScale.Crop
         )
         Spacer(Modifier.width(12.dp))

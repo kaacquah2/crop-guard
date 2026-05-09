@@ -30,7 +30,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.FlashOff
+import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -218,7 +226,11 @@ fun ScannerContent(
                 title = { Text(stringResource(R.string.scanner_title), color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = null, tint = Color.White)
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack, 
+                            contentDescription = stringResource(R.string.accessibility_back), 
+                            tint = Color.White
+                        )
                     }
                 },
                 actions = {
@@ -256,7 +268,11 @@ fun ScannerContent(
                         onClick = onOpenGallery,
                         modifier = Modifier.size(48.dp).background(Color.White.copy(alpha = 0.2f), CircleShape)
                     ) {
-                        Icon(Icons.Default.PhotoLibrary, contentDescription = null, tint = Color.White)
+                        Icon(
+                            imageVector = Icons.Default.PhotoLibrary, 
+                            contentDescription = stringResource(R.string.accessibility_gallery), 
+                            tint = Color.White
+                        )
                     }
 
                     // Shutter button
@@ -303,7 +319,12 @@ fun LiveInferenceBadge(inference: LiveInference) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(text = emoji, style = MaterialTheme.typography.bodyLarge)
+        Icon(
+            imageVector = if (inference.isHealthy) Icons.Default.Eco else Icons.Default.Warning,
+            contentDescription = null,
+            tint = Color.White,
+            modifier = Modifier.size(18.dp)
+        )
         Column {
             Text(
                 text = inference.displayLabel,
@@ -353,7 +374,12 @@ fun PermissionRationale(
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("📷", style = MaterialTheme.typography.displayMedium)
+            Icon(
+                imageVector = Icons.Default.CameraAlt,
+                contentDescription = null,
+                tint = CropGuardColors.Primary,
+                modifier = Modifier.size(64.dp)
+            )
             Spacer(Modifier.height(16.dp))
             Text(
                 stringResource(R.string.scanner_permission_rationale),
@@ -404,28 +430,28 @@ fun QualityIndicators(quality: com.cropguard.ai.util.ScanPreviewQuality) {
             QualityBadge(
                 label = if (quality.lighting == com.cropguard.ai.util.PreviewQualityBand.POOR) "Too Dark" else "Low Light",
                 color = if (quality.lighting == com.cropguard.ai.util.PreviewQualityBand.POOR) Color.Red else Color.Yellow,
-                icon = "💡"
+                icon = Icons.Default.Lightbulb
             )
         }
         if (quality.focus != com.cropguard.ai.util.PreviewQualityBand.GOOD) {
             QualityBadge(
                 label = if (quality.focus == com.cropguard.ai.util.PreviewQualityBand.POOR) "Blurry" else "Adjust Focus",
                 color = if (quality.focus == com.cropguard.ai.util.PreviewQualityBand.POOR) Color.Red else Color.Yellow,
-                icon = "🔍"
+                icon = Icons.Default.Search
             )
         }
         if (quality.coverage != com.cropguard.ai.util.PreviewQualityBand.GOOD) {
             QualityBadge(
                 label = if (quality.coverage == com.cropguard.ai.util.PreviewQualityBand.POOR) "Too Far" else "Move Closer",
                 color = if (quality.coverage == com.cropguard.ai.util.PreviewQualityBand.POOR) Color.Red else Color.Yellow,
-                icon = "📏"
+                icon = Icons.Default.Straighten
             )
         }
     }
 }
 
 @Composable
-fun QualityBadge(label: String, color: Color, icon: String) {
+fun QualityBadge(label: String, color: Color, icon: androidx.compose.ui.graphics.vector.ImageVector) {
     Surface(
         color = Color.Black.copy(alpha = 0.6f),
         shape = RoundedCornerShape(8.dp),
@@ -436,7 +462,12 @@ fun QualityBadge(label: String, color: Color, icon: String) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(icon, style = MaterialTheme.typography.labelSmall)
+            Icon(
+                imageVector = icon, 
+                contentDescription = null, 
+                tint = Color.White,
+                modifier = Modifier.size(14.dp)
+            )
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,

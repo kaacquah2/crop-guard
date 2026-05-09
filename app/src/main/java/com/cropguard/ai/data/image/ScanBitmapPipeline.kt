@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 
 /**
  * Downsamples captures before JPEG encode / quality analysis when high-quality mode is off.
- * Model-specific resize lives in [com.cropguard.ai.ml.ClassifierImagePreprocessor].
+ * Model-specific resize lives in [com.cropguard.ai.ml.ImagePreprocessor].
  */
 object ScanBitmapPipeline {
 

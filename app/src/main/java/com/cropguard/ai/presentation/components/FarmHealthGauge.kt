@@ -20,6 +20,9 @@ import androidx.compose.ui.unit.dp
 import com.cropguard.ai.R
 import com.cropguard.ai.presentation.theme.CropGuardColors
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+
 private const val RING_DP = 72f
 
 /**
@@ -40,7 +43,14 @@ fun FarmHealthGauge(
         pct >= 40 -> CropGuardColors.Warning
         else -> CropGuardColors.Error
     }
-    Column(modifier = modifier.fillMaxWidth()) {
+    val healthScoreText = stringResource(R.string.accessibility_farm_health_score, pct)
+
+    Column(modifier = modifier
+        .fillMaxWidth()
+        .semantics(mergeDescendants = true) {
+            contentDescription = healthScoreText
+        }
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically

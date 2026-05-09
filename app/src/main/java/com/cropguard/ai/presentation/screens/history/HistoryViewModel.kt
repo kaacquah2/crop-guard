@@ -2,7 +2,6 @@ package com.cropguard.ai.presentation.screens.history
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.cropguard.ai.data.repository.DetectionRepositoryImpl
 import com.cropguard.ai.domain.model.DetectionResult
 import com.cropguard.ai.domain.usecase.history.ObserveHistoryUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,8 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
-    private val observeHistoryUseCase: ObserveHistoryUseCase,
-    private val repository: DetectionRepositoryImpl // keeping for filtered flows for now
+    private val observeHistoryUseCase: ObserveHistoryUseCase
 ) : ViewModel() {
 
     private val _detections = MutableStateFlow<List<DetectionResult>>(emptyList())
@@ -35,12 +33,12 @@ class HistoryViewModel @Inject constructor(
 
     private fun loadDetections() {
         viewModelScope.launch {
-            val flow = when (_selectedTab.value) {
-                1 -> repository.getDiseased()
-                2 -> repository.getHealthy()
-                else -> observeHistoryUseCase()
+            val filter = when (_selectedTab.value) {
+                1 -> ObserveHistoryUseCase.Filter.DISEASED
+                2 -> ObserveHistoryUseCase.Filter.HEALTHY
+                else -> ObserveHistoryUseCase.Filter.ALL
             }
-            flow.collectLatest {
+            observeHistoryUseCase(filter).collectLatest {
                 _detections.value = it
             }
         }

@@ -4,7 +4,10 @@ import android.graphics.BitmapFactory
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cropguard.ai.domain.model.DetectionResult
+import com.cropguard.ai.domain.repository.DetectionRepository
+import com.cropguard.ai.domain.repository.AchievementRepository
 import com.cropguard.ai.domain.usecase.scan.AnalyzeScanUseCase
+import com.cropguard.ai.core.utils.ModelConfig
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +49,7 @@ class AnalysingViewModel @Inject constructor(
 
                 _state.value = AnalysingState.Success(
                     result.id, 
-                    result.confidence < 0.60f, // threshold should ideally be shared or in UseCase
+                    result.confidence < ModelConfig.CONFIDENCE_THRESHOLD,
                     result.confidence, 
                     imagePath
                 )

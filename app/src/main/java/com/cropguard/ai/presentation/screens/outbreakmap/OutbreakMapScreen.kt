@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.cropguard.ai.R
 import com.cropguard.ai.presentation.components.CropGuardCard
+import com.cropguard.ai.presentation.components.GhanaRegionMap
 import com.cropguard.ai.presentation.components.OfflineBanner
 import com.cropguard.ai.presentation.components.PrimaryButton
 import com.cropguard.ai.presentation.theme.CropGuardColors
@@ -120,12 +121,11 @@ fun OutbreakMapScreen(
                             modifier = Modifier.padding(bottom = 16.dp)
                         )
                         
-                        StylizedRegionMap(
+                        GhanaRegionMap(
                             hotspots = state.hotspots,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(200.dp)
-                                .background(CropGuardColors.Surface, RoundedCornerShape(8.dp))
+                                .height(300.dp)
                         )
                     }
                     state.hotspots.forEach { hotspot ->
@@ -159,68 +159,3 @@ fun OutbreakMapScreen(
     }
 }
 
-@Composable
-fun StylizedRegionMap(
-    hotspots: List<OutbreakHotspot>,
-    modifier: Modifier = Modifier
-) {
-    androidx.compose.foundation.Canvas(modifier = modifier.padding(16.dp)) {
-        val width = size.width
-        val height = size.height
-        
-        // Draw a stylized region outline (e.g., a simple polygon representing a region)
-        val path = androidx.compose.ui.graphics.Path().apply {
-            moveTo(width * 0.2f, height * 0.2f)
-            lineTo(width * 0.8f, height * 0.1f)
-            lineTo(width * 0.9f, height * 0.7f)
-            lineTo(width * 0.4f, height * 0.9f)
-            lineTo(width * 0.1f, height * 0.6f)
-            close()
-        }
-        
-        drawPath(
-            path = path,
-            color = CropGuardColors.Primary.copy(alpha = 0.1f),
-            style = androidx.compose.ui.graphics.drawscope.Fill
-        )
-        drawPath(
-            path = path,
-            color = CropGuardColors.Primary.copy(alpha = 0.3f),
-            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
-        )
-        
-        // Plot hotspots
-        hotspots.forEach { hotspot ->
-            // Simple projection: map lat/long to canvas coordinates
-            // For a "stylized" map, we can just use the indices or random-ish positions if lat/long are null
-            val x = if (hotspot.avgLon != null) {
-                ((hotspot.avgLon % 1.0) * width).toFloat().coerceIn(0f, width)
-            } else {
-                (java.util.Random(hotspot.title.hashCode().toLong()).nextFloat() * width)
-            }
-            
-            val y = if (hotspot.avgLat != null) {
-                ((hotspot.avgLat % 1.0) * height).toFloat().coerceIn(0f, height)
-            } else {
-                (java.util.Random(hotspot.title.hashCode().toLong() + 1).nextFloat() * height)
-            }
-            
-            val color = when (hotspot.riskLevel) {
-                "High" -> CropGuardColors.DiseaseRed
-                "Medium" -> Color.Yellow
-                else -> CropGuardColors.Primary
-            }
-            
-            drawCircle(
-                color = color,
-                radius = 6.dp.toPx(),
-                center = androidx.compose.ui.geometry.Offset(x, y)
-            )
-            drawCircle(
-                color = color.copy(alpha = 0.3f),
-                radius = 12.dp.toPx(),
-                center = androidx.compose.ui.geometry.Offset(x, y)
-            )
-        }
-    }
-}

@@ -42,4 +42,6 @@ sealed class NavRoute(val route: String) {
     object OutbreakMap : NavRoute("outbreak_map")
     object TreatmentTracker : NavRoute("treatment_tracker")
     object Achievements : NavRoute("achievements")
+    object PrivacyPolicy : NavRoute("privacy_policy")
+    object TermsOfService : NavRoute("terms_of_service")
 }

@@ -6,10 +6,14 @@ import com.cropguard.ai.data.local.dao.CommunityDao
 import com.cropguard.ai.data.local.dao.ScanDao
 import com.cropguard.ai.data.local.dao.TreatmentCompletionDao
 import com.cropguard.ai.data.local.dao.UserDao
+import com.cropguard.ai.data.local.DetectionDao
+import com.cropguard.ai.data.local.AchievementDao
 import com.cropguard.ai.data.local.entity.CommunityPostEntity
 import com.cropguard.ai.data.local.entity.ScanEntity
 import com.cropguard.ai.data.local.entity.TreatmentCompletionEntity
 import com.cropguard.ai.data.local.entity.UserEntity
+import com.cropguard.ai.data.local.DetectionEntity
+import com.cropguard.ai.data.local.AchievementEntity
 
 /**
  * Main Room database for CropGuard AI.
@@ -20,8 +24,10 @@ import com.cropguard.ai.data.local.entity.UserEntity
         UserEntity::class,
         CommunityPostEntity::class,
         TreatmentCompletionEntity::class,
+        DetectionEntity::class,
+        AchievementEntity::class,
     ],
-    version = 6,
+    version = 8,
     exportSchema = true
 )
 abstract class CropGuardDatabase : RoomDatabase() {
@@ -39,5 +45,9 @@ abstract class CropGuardDatabase : RoomDatabase() {
     abstract fun communityDao(): CommunityDao
 
     abstract fun treatmentCompletionDao(): TreatmentCompletionDao
+
+    abstract fun detectionDao(): DetectionDao
+
+    abstract fun achievementDao(): AchievementDao
 }
 

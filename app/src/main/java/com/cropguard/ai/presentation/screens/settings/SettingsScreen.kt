@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
 import com.cropguard.ai.R
 import com.cropguard.ai.presentation.components.SectionLabel
 import com.cropguard.ai.presentation.theme.CropGuardColors
@@ -23,6 +24,7 @@ import com.cropguard.ai.presentation.theme.CropGuardColors
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
+    navController: NavHostController,
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val largeTextMode by viewModel.largeTextMode.collectAsState()
@@ -30,6 +32,8 @@ fun SettingsScreen(
     val currentLanguage by viewModel.currentLanguage.collectAsState()
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showClearDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    val deleteError by viewModel.deleteError.collectAsState()
 
     Scaffold(
         topBar = {
@@ -52,7 +56,7 @@ fun SettingsScreen(
         ) {
             SettingsSection(stringResource(R.string.settings_display)) {
                 SettingsActionRow(
-                    label = "App Language",
+                    label = stringResource(R.string.settings_language),
                     value = currentLanguage.displayName,
                     onClick = { showLanguageDialog = true }
                 )
@@ -73,7 +77,7 @@ fun SettingsScreen(
                     label = stringResource(R.string.settings_model_version),
                     value = stringResource(R.string.settings_model_value),
                     badge = stringResource(R.string.settings_model_status),
-                    actionLabel = "Check for Updates",
+                    actionLabel = stringResource(R.string.settings_model_check),
                     onActionClick = { viewModel.checkForModelUpdates() }
                 )
                 SettingsInfoRow(
@@ -85,6 +89,11 @@ fun SettingsScreen(
                     color = CropGuardColors.DiseaseRed,
                     onClick = { showClearDialog = true }
                 )
+                SettingsActionRow(
+                    label = "Delete Account",
+                    color = CropGuardColors.DiseaseRed,
+                    onClick = { showDeleteDialog = true }
+                )
             }
 
             SettingsSection(stringResource(R.string.settings_about)) {
@@ -93,8 +102,16 @@ fun SettingsScreen(
                     value = stringResource(R.string.settings_about_value)
                 )
                 SettingsInfoRow(
-                    label = "Disclaimer",
+                    label = stringResource(R.string.settings_disclaimer_label),
                     value = stringResource(R.string.settings_disclaimer)
+                )
+                SettingsActionRow(
+                    label = stringResource(R.string.settings_privacy_policy),
+                    onClick = { navController.navigate(com.cropguard.ai.presentation.navigation.NavRoute.PrivacyPolicy.route) }
+                )
+                SettingsActionRow(
+                    label = stringResource(R.string.settings_terms_of_service),
+                    onClick = { navController.navigate(com.cropguard.ai.presentation.navigation.NavRoute.TermsOfService.route) }
                 )
             }
 
@@ -105,7 +122,7 @@ fun SettingsScreen(
     if (showLanguageDialog) {
         AlertDialog(
             onDismissRequest = { showLanguageDialog = false },
-            title = { Text("Select Language") },
+            title = { Text(stringResource(R.string.settings_language_select)) },
             text = {
                 Column {
                     com.cropguard.ai.util.LanguageManager.Language.values().forEach { language ->
@@ -152,6 +169,39 @@ fun SettingsScreen(
             dismissButton = {
                 TextButton(onClick = { showClearDialog = false }) {
                     Text(stringResource(R.string.settings_clear_confirm_no))
+                }
+            }
+        )
+    }
+
+    if (showDeleteDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = { Text("Delete Account?", color = CropGuardColors.DiseaseRed) },
+            text = { 
+                Column {
+                    Text("This will permanently delete your account and all cloud data. This action cannot be undone.")
+                    if (deleteError != null) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(deleteError!!, color = CropGuardColors.DiseaseRed, style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.deleteAccount {
+                        showDeleteDialog = false
+                        navController.navigate(com.cropguard.ai.presentation.navigation.NavRoute.Login.route) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                }) {
+                    Text("Delete Permanently", color = CropGuardColors.DiseaseRed)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDialog = false }) {
+                    Text("Cancel")
                 }
             }
         )
@@ -250,7 +300,11 @@ fun SettingsActionRow(
                 Text(value, style = MaterialTheme.typography.bodyMedium, color = CropGuardColors.OnBackgroundSecondary)
             }
         }
-        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = CropGuardColors.OnBackgroundSecondary)
+        Icon(
+            imageVector = Icons.Default.ChevronRight, 
+            contentDescription = stringResource(R.string.accessibility_expand), 
+            tint = CropGuardColors.OnBackgroundSecondary
+        )
     }
     Divider(color = CropGuardColors.Divider, thickness = 0.5.dp, modifier = Modifier.padding(horizontal = 16.dp))
 }

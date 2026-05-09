@@ -7,6 +7,7 @@ import com.cropguard.ai.domain.usecase.history.ClearHistoryUseCase
 import com.cropguard.ai.domain.usecase.model.UpdateModelUseCase
 import com.cropguard.ai.util.LanguageManager
 import dagger.hilt.android.lifecycle.HiltViewModel
+import com.cropguard.ai.domain.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,8 @@ class SettingsViewModel @Inject constructor(
     private val preferencesRepository: PreferencesRepository,
     private val clearHistoryUseCase: ClearHistoryUseCase,
     private val updateModelUseCase: UpdateModelUseCase,
-    private val languageManager: LanguageManager
+    private val languageManager: LanguageManager,
+    private val authRepository: AuthRepository
 ) : ViewModel() {
 
     val largeTextMode: StateFlow<Boolean> =
@@ -51,6 +53,20 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             updateModelUseCase().collect {
                 // In a real app, we would update UI state with download progress
+            }
+        }
+    }
+
+    private val _deleteError = MutableStateFlow<String?>(null)
+    val deleteError: StateFlow<String?> = _deleteError
+
+    fun deleteAccount(onSuccess: () -> Unit) {
+        viewModelScope.launch {
+            try {
+                authRepository.deleteAccount()
+                onSuccess()
+            } catch (e: Exception) {
+                _deleteError.value = e.message ?: "Failed to delete account"
             }
         }
     }

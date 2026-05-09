@@ -73,4 +73,9 @@ interface AuthRepository {
      * Merges profile fields into Firestore for the signed-in user (best-effort; callers may ignore failures).
      */
     suspend fun syncRemoteUserProfile(user: User)
+
+    /**
+     * Deletes the current user account and all associated data from the cloud and local storage.
+     */
+    suspend fun deleteAccount()
 }

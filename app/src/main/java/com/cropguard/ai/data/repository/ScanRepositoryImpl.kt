@@ -7,8 +7,10 @@ import com.cropguard.ai.domain.model.ClassificationResult
 import com.cropguard.ai.domain.model.ScanResult
 import com.cropguard.ai.domain.repository.ScanRepository
 import com.cropguard.ai.ml.CropDiseaseClassifier
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
 /**
@@ -17,7 +19,8 @@ import javax.inject.Inject
  */
 class ScanRepositoryImpl @Inject constructor(
     private val scanDao: ScanDao,
-    private val classifier: CropDiseaseClassifier
+    private val classifier: CropDiseaseClassifier,
+    private val firestore: FirebaseFirestore
 ) : ScanRepository {
 
     override suspend fun classify(imageBytes: ByteArray): ClassificationResult {
@@ -68,6 +71,41 @@ class ScanRepositoryImpl @Inject constructor(
                 modelVersion = result.modelVersion
             )
         )
+    }
+
+    override suspend fun syncPendingScans() {
+        val pending = scanDao.getPendingScans()
+        if (pending.isEmpty()) return
+
+        pending.forEach { scan ->
+            try {
+                // Map to Firestore-friendly map
+                val data = mapOf(
+                    "cropType" to scan.cropType,
+                    "diseaseName" to scan.diseaseName,
+                    "severity" to scan.severity,
+                    "confidence" to scan.confidence,
+                    "timestamp" to scan.timestampMillis,
+                    "isHealthy" to scan.isHealthy,
+                    "modelVersion" to scan.modelVersion
+                )
+                
+                firestore.collection("scans")
+                    .document(scan.id.toString())
+                    .set(data)
+                    .await()
+                
+                scanDao.markAsSynced(scan.id)
+            } catch (e: Exception) {
+                // Propagate exception to worker for retry, 
+                // but individual successes are marked
+                throw e 
+            }
+        }
+    }
+
+    override suspend fun markAsPermanentlyFailed(id: Long) {
+        scanDao.markAsPermanentlyFailed(id)
     }
 
     private fun ScanEntity.toDomain(): ScanResult = ScanResult(

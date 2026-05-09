@@ -12,15 +12,21 @@ class ObserveHistoryUseCase @Inject constructor(
     private val repository: DetectionRepository,
     private val sessionPrefs: SessionPreferencesDataSource
 ) {
+    enum class Filter { ALL, DISEASED, HEALTHY }
+
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    operator fun invoke(): Flow<List<DetectionResult>> {
+    operator fun invoke(filter: Filter = Filter.ALL): Flow<List<DetectionResult>> {
         return combine(
             sessionPrefs.currentUserId,
             sessionPrefs.fallbackUserId
         ) { current, fallback ->
             current.orEmpty() to fallback.orEmpty()
         }.flatMapLatest { (current, fallback) ->
-            repository.getAll(current, fallback)
+            when (filter) {
+                Filter.DISEASED -> repository.getDiseased(current, fallback)
+                Filter.HEALTHY -> repository.getHealthy(current, fallback)
+                Filter.ALL -> repository.getAll(current, fallback)
+            }
         }
     }
 }

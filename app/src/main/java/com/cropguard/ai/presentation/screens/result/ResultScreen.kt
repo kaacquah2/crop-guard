@@ -10,6 +10,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -33,6 +34,7 @@ import com.cropguard.ai.domain.model.DetectionResult
 import com.cropguard.ai.domain.model.UiState
 import com.cropguard.ai.presentation.components.*
 import com.cropguard.ai.presentation.theme.CropGuardColors
+import com.cropguard.ai.util.InAppReviewManager
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,7 +46,20 @@ fun ResultScreen(
     viewModel: ResultViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val shouldShowReviewPrompt by viewModel.shouldShowReviewPrompt.collectAsState()
     val context = LocalContext.current
+    
+    LaunchedEffect(shouldShowReviewPrompt) {
+        if (shouldShowReviewPrompt && context is androidx.fragment.app.FragmentActivity) {
+            // Get InAppReviewManager from Hilt EntryPoint
+            val entryPoint = dagger.hilt.android.EntryPointAccessors.fromApplication(
+                context.applicationContext,
+                ResultEntryPoint::class.java
+            )
+            entryPoint.inAppReviewManager().launchReviewFlow(context)
+            viewModel.onReviewPromptShown()
+        }
+    }
 
     LaunchedEffect(detectionId) {
         viewModel.loadResult(detectionId)
@@ -57,7 +72,7 @@ fun ResultScreen(
                 else -> stringResource(R.string.loading)
             }
             val bgColor = when (val s = uiState) {
-                is UiState.Success -> if (s.data.isHealthy) CropGuardColors.ToolbarGreen else CropGuardColors.ToolbarRed
+                is UiState.Success -> if (s.data.isHealthy) CropGuardColors.Primary else CropGuardColors.DiseaseRed
                 else -> CropGuardColors.Primary
             }
 
@@ -65,7 +80,11 @@ fun ResultScreen(
                 title = { Text(title, color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = null, tint = Color.White)
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack, 
+                            contentDescription = stringResource(R.string.accessibility_back), 
+                            tint = Color.White
+                        )
                     }
                 },
                 actions = {
@@ -87,7 +106,11 @@ fun ResultScreen(
                             }
                             context.startActivity(Intent.createChooser(intent, "Share Result"))
                         }) {
-                            Icon(Icons.Default.Share, contentDescription = null, tint = Color.White)
+                            Icon(
+                                imageVector = Icons.Default.Share, 
+                                contentDescription = stringResource(R.string.accessibility_share), 
+                                tint = Color.White
+                            )
                         }
                     }
                 },
@@ -124,9 +147,9 @@ fun ResultContent(
     expertRequestSent: Boolean = false,
     onAskExpert: () -> Unit = {}
 ) {
-    val color = if (result.isHealthy) CropGuardColors.HealthyGreen else CropGuardColors.DiseaseRed
+    val color = if (result.isHealthy) CropGuardColors.Healthy else CropGuardColors.DiseaseRed
     val bgColor = if (result.isHealthy) CropGuardColors.HealthyBg else CropGuardColors.DiseaseBg
-    val borderColor = if (result.isHealthy) CropGuardColors.HealthyBorder else CropGuardColors.DiseaseBorder
+    val borderColor = if (result.isHealthy) CropGuardColors.Healthy else CropGuardColors.DiseaseRed
 
     Column(
         modifier = Modifier
@@ -151,7 +174,10 @@ fun ResultContent(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = result.displayName,
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = if(result.isHealthy) CropGuardColors.HealthyBadgeText else CropGuardColors.DiseaseBadgeText)
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.Bold, 
+                                color = if(result.isHealthy) CropGuardColors.Healthy else CropGuardColors.DiseaseRed
+                            )
                         )
                         if (!result.isHealthy) {
                             Text(
@@ -178,7 +204,7 @@ fun ResultContent(
                         modifier = Modifier
                             .size(24.dp)
                             .clip(CircleShape)
-                            .background(CropGuardColors.HealthyGreen),
+                            .background(CropGuardColors.Healthy),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -203,7 +229,12 @@ fun ResultContent(
                     borderColor = CropGuardColors.Border
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("📅", fontSize = 24.sp)
+                        Icon(
+                            imageVector = Icons.Default.Event,
+                            contentDescription = null,
+                            tint = CropGuardColors.GreenXL,
+                            modifier = Modifier.size(24.dp)
+                        )
                         Spacer(Modifier.width(12.dp))
                         Column {
                             Text(
@@ -253,4 +284,10 @@ fun ResultContent(
             Spacer(Modifier.height(16.dp))
         }
     }
+}
+
+@dagger.hilt.EntryPoint
+@dagger.hilt.InstallIn(dagger.hilt.components.SingletonComponent::class)
+interface ResultEntryPoint {
+    fun inAppReviewManager(): InAppReviewManager
 }

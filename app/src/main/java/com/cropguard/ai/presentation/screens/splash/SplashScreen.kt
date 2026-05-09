@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,10 +46,10 @@ fun SplashScreen(
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
-                imageVector = Icons.Default.Eco,
-                contentDescription = null,
-                modifier = Modifier.size(80.dp),
-                tint = Color.White
+                imageVector = ImageVector.vectorResource(id = R.drawable.ic_logo_white),
+                contentDescription = stringResource(R.string.app_name),
+                modifier = Modifier.size(120.dp),
+                tint = Color.Unspecified
             )
             Spacer(Modifier.height(16.dp))
             Text(

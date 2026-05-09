@@ -21,8 +21,16 @@ class SplashViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            // Minimum splash duration
             delay(1500)
-            _onboardingComplete.value = preferencesRepository.onboardingComplete.first()
+            
+            // Race between preference fetch and 5s timeout
+            val result = kotlinx.coroutines.withTimeoutOrNull(3500) {
+                preferencesRepository.onboardingComplete.first()
+            }
+            
+            // Fallback to false (assuming onboarding/login needed) if timeout occurs
+            _onboardingComplete.value = result ?: false
         }
     }
 }

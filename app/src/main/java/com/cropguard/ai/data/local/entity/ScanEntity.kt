@@ -18,5 +18,7 @@ data class ScanEntity(
     val timestampMillis: Long,
     val imagePath: String,
     val isHealthy: Boolean,
-    val modelVersion: String = "bundled-1.0"
+    val modelVersion: String = "bundled-1.0",
+    val isSynced: Boolean = false,
+    val syncPermanentlyFailed: Boolean = false
 )

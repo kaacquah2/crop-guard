@@ -12,15 +12,29 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.cropguard.ai.presentation.theme.CropGuardColors
+import androidx.compose.ui.res.stringResource
+import com.cropguard.ai.R
 
 enum class BadgeStatus { HEALTHY, DISEASED, UNCERTAIN }
 
 @Composable
 fun StatusBadge(status: BadgeStatus, modifier: Modifier = Modifier) {
     val (bg, textColor, label) = when (status) {
-        BadgeStatus.HEALTHY -> Triple(CropGuardColors.HealthyBadgeBg, CropGuardColors.HealthyBadgeText, "Healthy")
-        BadgeStatus.DISEASED -> Triple(CropGuardColors.DiseaseBadgeBg, CropGuardColors.DiseaseBadgeText, "Diseased")
-        BadgeStatus.UNCERTAIN -> Triple(CropGuardColors.LowConfBadgeBg, CropGuardColors.LowConfBadgeText, "Uncertain")
+        BadgeStatus.HEALTHY -> Triple(
+            CropGuardColors.HealthyBgLight, 
+            CropGuardColors.Healthy, 
+            stringResource(R.string.result_healthy_badge)
+        )
+        BadgeStatus.DISEASED -> Triple(
+            CropGuardColors.DiseaseBgLight, 
+            CropGuardColors.DiseaseRed, 
+            stringResource(R.string.result_disease_badge)
+        )
+        BadgeStatus.UNCERTAIN -> Triple(
+            CropGuardColors.LowConfidenceBgLight, 
+            CropGuardColors.LowConfidence, 
+            stringResource(R.string.result_low_conf_badge)
+        )
     }
     Text(
         text = label,
@@ -30,6 +44,6 @@ fun StatusBadge(status: BadgeStatus, modifier: Modifier = Modifier) {
             .clip(RoundedCornerShape(99.dp))
             .background(bg)
             .padding(horizontal = 7.dp, vertical = 2.dp)
-            .semantics { contentDescription = "Status: $label" }
+            .semantics { contentDescription = label }
     )
 }

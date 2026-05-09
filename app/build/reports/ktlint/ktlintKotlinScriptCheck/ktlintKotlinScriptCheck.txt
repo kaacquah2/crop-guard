@@ -1,0 +1,4 @@
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\[0mbuild.gradle.kts[90m:[0m45[90m:37:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+
+Summary error count (descending) by rule:
+  standard:trailing-comma-on-call-site: 1

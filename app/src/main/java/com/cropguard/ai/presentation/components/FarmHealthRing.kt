@@ -21,7 +21,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.cropguard.ai.presentation.theme.CropGuardColors
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.cropguard.ai.R
 
 /**
  * A circular progress ring that represents the "Farm Health Score".
@@ -34,6 +37,7 @@ fun FarmHealthRing(
     size: Dp = 100.dp,
     strokeWidth: Dp = 10.dp
 ) {
+    val context = LocalContext.current
     val animatable = remember { Animatable(0f) }
 
     LaunchedEffect(percentage) {
@@ -52,7 +56,16 @@ fun FarmHealthRing(
         else -> CropGuardColors.DiseaseRed
     }
 
-    Box(contentAlignment = Alignment.Center, modifier = modifier.size(size)) {
+    val pct = (percentage * 100).toInt()
+
+    Box(
+        contentAlignment = Alignment.Center, 
+        modifier = modifier
+            .size(size)
+            .semantics {
+                contentDescription = context.getString(R.string.accessibility_farm_health_score, pct)
+            }
+    ) {
         Canvas(modifier = Modifier.size(size)) {
             // Background ring
             drawArc(

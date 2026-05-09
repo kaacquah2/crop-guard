@@ -37,6 +37,15 @@ interface ScanDao {
     @Query("SELECT COUNT(*) FROM scans")
     fun observeScanCount(): Flow<Int>
 
+    @Query("SELECT * FROM scans WHERE isSynced = 0 AND syncPermanentlyFailed = 0")
+    suspend fun getPendingScans(): List<ScanEntity>
+
+    @Query("UPDATE scans SET isSynced = 1 WHERE id = :id")
+    suspend fun markAsSynced(id: Long)
+
+    @Query("UPDATE scans SET syncPermanentlyFailed = 1 WHERE id = :id")
+    suspend fun markAsPermanentlyFailed(id: Long)
+
     @Query("DELETE FROM scans")
     suspend fun deleteAll()
 }

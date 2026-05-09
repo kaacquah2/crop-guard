@@ -3,6 +3,7 @@ package com.cropguard.ai.ml
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
+import com.cropguard.ai.core.utils.ModelConfig
 import com.cropguard.ai.domain.repository.ModelRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +34,7 @@ class CropDiseaseClassifier @Inject constructor(
     private val tag = "CropDiseaseClassifier"
     private val modelFileName = "cropguard_model.tflite"
     private val labelsFileName = "labels.txt"
-    private val confidenceThreshold = 0.60f
+    private val confidenceThreshold = ModelConfig.CONFIDENCE_THRESHOLD
     private val numClasses = 38
 
     private var interpreter: Interpreter? = null
@@ -48,9 +49,16 @@ class CropDiseaseClassifier @Inject constructor(
                 .bufferedReader()
                 .readLines()
                 .filter { it.isNotBlank() }
+            Log.i(tag, "Labels loaded: ${labels.size}")
 
-            if (verifyModelIntegrity()) {
-                val model = loadModel()
+            val model = loadModel()
+            
+            // For the bundled model, we can trust it if it's already in assets.
+            // We only strictly verify if it's an OTA model from repository.
+            val isOta = modelRepository.getLocalModelPath() != null
+            val isVerified = if (isOta) verifyModelIntegrity() else true
+            
+            if (isVerified) {
                 val options = Interpreter.Options().apply {
                     setNumThreads(4)
                     
@@ -73,13 +81,14 @@ class CropDiseaseClassifier @Inject constructor(
                     }
                 }
                 interpreter = Interpreter(model, options)
-                Log.i(tag, "Model loaded and verified successfully. Classes: ${labels.size}")
+                Log.i(tag, "Model loaded successfully. Interpreter created.")
+                demoMode = false
             } else {
-                Log.e(tag, "Model integrity check failed. Running in demo mode.")
+                Log.e(tag, "OTA Model integrity check failed. Falling back to demo mode.")
                 demoMode = true
             }
         } catch (e: Exception) {
-            Log.w(tag, "Model not found or failed to load — running in demo mode. ${e.message}")
+            Log.e(tag, "Critical failure during model initialization: ${e.message}", e)
             demoMode = true
         }
     }
@@ -95,10 +104,7 @@ class CropDiseaseClassifier @Inject constructor(
             Log.d(tag, "Expected SHA: $expectedSha")
             Log.d(tag, "Actual SHA: $actualSha")
             
-            // In a real scenario, we would enforce this. 
-            // For now, we'll log it and return true if the file exists to avoid blocking dev.
-            // actualSha == expectedSha
-            true 
+            actualSha == expectedSha
         } catch (e: Exception) {
             Log.e(tag, "Failed to verify model: ${e.message}")
             false

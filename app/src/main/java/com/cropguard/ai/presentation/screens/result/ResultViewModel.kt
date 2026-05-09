@@ -6,10 +6,11 @@ import com.cropguard.ai.domain.model.DetectionResult
 import com.cropguard.ai.domain.model.UiState
 import com.cropguard.ai.domain.repository.DetectionRepository
 import com.cropguard.ai.domain.usecase.community.ExpertConsultationUseCase
-import com.cropguard.ai.work.TreatmentReminderScheduler
+import com.cropguard.ai.domain.usecase.review.ShouldPromptReviewUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -17,7 +18,8 @@ import javax.inject.Inject
 class ResultViewModel @Inject constructor(
     private val repository: DetectionRepository,
     private val reminderScheduler: TreatmentReminderScheduler,
-    private val expertConsultationUseCase: ExpertConsultationUseCase
+    private val expertConsultationUseCase: ExpertConsultationUseCase,
+    private val shouldPromptReviewUseCase: ShouldPromptReviewUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<UiState<DetectionResult>>(UiState.Loading)
@@ -28,8 +30,23 @@ class ResultViewModel @Inject constructor(
 
     private val _expertRequestSent = MutableStateFlow(false)
     val expertRequestSent: StateFlow<Boolean> = _expertRequestSent
+    
+    private val _shouldShowReviewPrompt = MutableStateFlow(false)
+    val shouldShowReviewPrompt: StateFlow<Boolean> = _shouldShowReviewPrompt
 
     private val _reminderScheduled = MutableStateFlow(false)
+    
+    init {
+        viewModelScope.launch {
+            shouldPromptReviewUseCase().collectLatest { shouldShow ->
+                _shouldShowReviewPrompt.value = shouldShow
+            }
+        }
+    }
+    
+    fun onReviewPromptShown() {
+        _shouldShowReviewPrompt.value = false
+    }
     
     fun requestExpertHelp(message: String) {
         val state = _uiState.value

@@ -59,7 +59,7 @@ fun AnalysingScreen(
     Box(modifier = Modifier.fillMaxSize().background(CropGuardColors.Surface)) {
         Image(
             painter = rememberAsyncImagePainter(File(imagePath)),
-            contentDescription = null,
+            contentDescription = stringResource(R.string.analysing_processing),
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
             alpha = 0.5f

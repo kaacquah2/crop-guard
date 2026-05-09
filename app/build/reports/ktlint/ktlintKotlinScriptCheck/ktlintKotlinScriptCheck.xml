@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<checkstyle version="8.0">
+    <file name="C:\Users\OSCARPACK\Projects\crop-guard\app\build.gradle.kts">
+        <error line="45" column="37" severity="error" message="Missing trailing comma before &quot;)&quot;" source="standard:trailing-comma-on-call-site" />
+    </file>
+</checkstyle>

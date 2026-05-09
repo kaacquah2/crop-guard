@@ -40,7 +40,7 @@ class DetectionRepositoryImpl @Inject constructor(
     override fun getRecent(userId: String, fallbackId: String): Flow<List<DetectionResult>> =
         dao.getRecentDetections(userId, fallbackId).map { list -> list.map { it.toDomain() } }
 
-    override fun getDetectionsSince(userId: String, fallbackId: String, timestamp: Long): Flow<List<DetectionResult>> =
+    override fun getDetectionsSince(timestamp: Long, userId: String, fallbackId: String): Flow<List<DetectionResult>> =
         dao.getDetectionsSince(userId, fallbackId, timestamp).map { list -> list.map { it.toDomain() } }
 
     override suspend fun getById(id: Int): DetectionResult? =

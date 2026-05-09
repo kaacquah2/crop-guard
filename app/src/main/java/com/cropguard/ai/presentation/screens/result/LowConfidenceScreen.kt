@@ -37,10 +37,14 @@ fun LowConfidenceScreen(
                 title = { Text(stringResource(R.string.result_low_conf_title), color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = null, tint = Color.White)
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack, 
+                            contentDescription = stringResource(R.string.accessibility_back), 
+                            tint = Color.White
+                        )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = CropGuardColors.ToolbarAmber)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = CropGuardColors.LowConfidence)
             )
         }
     ) { padding ->
@@ -67,13 +71,13 @@ fun LowConfidenceScreen(
                 verticalArrangement = Arrangement.Center
             ) {
                 CropGuardCard(
-                    backgroundColor = CropGuardColors.LowConfBg,
-                    borderColor = CropGuardColors.LowConfBorder
+                    backgroundColor = CropGuardColors.LowConfidenceBgLight,
+                    borderColor = CropGuardColors.LowConfidence
                 ) {
                     Text(
                         text = stringResource(R.string.result_low_conf_title),
                         style = MaterialTheme.typography.titleMedium,
-                        color = CropGuardColors.LowConfBadgeText
+                        color = CropGuardColors.LowConfidence
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
@@ -82,7 +86,7 @@ fun LowConfidenceScreen(
                         color = CropGuardColors.OnBackground
                     )
                     Spacer(Modifier.height(12.dp))
-                    ConfidenceBar(confidence = confidence, color = CropGuardColors.LowConfAmber)
+                    ConfidenceBar(confidence = confidence, color = CropGuardColors.LowConfidence)
                 }
 
                 Spacer(Modifier.height(32.dp))

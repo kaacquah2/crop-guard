@@ -34,5 +34,15 @@ interface ScanRepository {
      * Deletes the provided scan result.
      */
     suspend fun deleteScan(result: ScanResult)
+
+    /**
+     * Synchronizes all pending scans with the backend.
+     */
+    suspend fun syncPendingScans()
+
+    /**
+     * Marks a specific scan as permanently failed to prevent further retries.
+     */
+    suspend fun markAsPermanentlyFailed(id: Long)
 }
 

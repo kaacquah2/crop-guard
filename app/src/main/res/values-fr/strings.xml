@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">CropGuard AI</string>
-    <string name="feature_placeholder_title">Bientôt disponible</string>
-    <string name="feature_outbreak_map_title">Carte des foyers</string>
-    <string name="feature_community_title">Communauté</string>
-    <string name="feature_treatment_title">Suivi des traitements</string>
-</resources>

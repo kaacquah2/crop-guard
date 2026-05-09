@@ -28,6 +28,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.ClickableText
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -41,11 +46,14 @@ import com.cropguard.ai.presentation.theme.minimumTouchTarget
 import com.cropguard.ai.presentation.theme.rememberDeviceClass
 import com.cropguard.ai.presentation.theme.screenHorizontalPadding
 
+import com.cropguard.ai.util.ScreenSecurityConfiner
+
 @Composable
 fun RegisterScreen(
     navController: NavHostController,
     viewModel: RegisterViewModel = hiltViewModel()
 ) {
+    ScreenSecurityConfiner()
     val state by viewModel.uiState.collectAsState()
     val deviceClass = rememberDeviceClass()
     val screenPadding = deviceClass.screenHorizontalPadding()
@@ -77,7 +85,7 @@ fun RegisterScreen(
                 color = CropGuardColors.OnBackground
             )
             Text(
-                text = "Start protecting your crops today",
+                text = stringResource(R.string.auth_register_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = CropGuardColors.Muted
             )
@@ -86,21 +94,21 @@ fun RegisterScreen(
         CropGuardTextField(
             value = state.name,
             onValueChange = viewModel::onNameChanged,
-            label = "FULL NAME",
+            label = stringResource(R.string.edit_profile_farmer_name).uppercase(),
             placeholder = "John Mensah",
             modifier = Modifier.fillMaxWidth()
         )
         CropGuardTextField(
             value = state.email,
             onValueChange = viewModel::onEmailChanged,
-            label = "EMAIL",
+            label = stringResource(R.string.edit_profile_account_email).uppercase(),
             placeholder = "you@example.com",
             modifier = Modifier.fillMaxWidth()
         )
         CropGuardTextField(
             value = state.password,
             onValueChange = viewModel::onPasswordChanged,
-            label = "PASSWORD",
+            label = stringResource(R.string.auth_login_button).uppercase(),
             placeholder = "••••••••••",
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth()
@@ -119,10 +127,34 @@ fun RegisterScreen(
                     uncheckedColor = CropGuardColors.Border
                 )
             )
-            Text(
-                text = stringResource(R.string.auth_terms_checkbox),
-                style = MaterialTheme.typography.labelSmall,
-                color = CropGuardColors.Muted
+            val annotatedTermsString = buildAnnotatedString {
+                append(stringResource(R.string.auth_terms_checkbox_prefix))
+                pushStringAnnotation(tag = "terms", annotation = NavRoute.TermsOfService.route)
+                withStyle(style = SpanStyle(color = CropGuardColors.Primary, fontWeight = FontWeight.Bold)) {
+                    append(stringResource(R.string.legal_terms_of_service_title))
+                }
+                pop()
+                append(" " + stringResource(R.string.auth_terms_checkbox_and) + " ")
+                pushStringAnnotation(tag = "privacy", annotation = NavRoute.PrivacyPolicy.route)
+                withStyle(style = SpanStyle(color = CropGuardColors.Primary, fontWeight = FontWeight.Bold)) {
+                    append(stringResource(R.string.legal_privacy_policy_title))
+                }
+                pop()
+            }
+
+            ClickableText(
+                text = annotatedTermsString,
+                style = MaterialTheme.typography.labelSmall.copy(color = CropGuardColors.Muted),
+                onClick = { offset ->
+                    annotatedTermsString.getStringAnnotations(tag = "terms", start = offset, end = offset)
+                        .firstOrNull()?.let {
+                            navController.navigate(NavRoute.TermsOfService.route)
+                        }
+                    annotatedTermsString.getStringAnnotations(tag = "privacy", start = offset, end = offset)
+                        .firstOrNull()?.let {
+                            navController.navigate(NavRoute.PrivacyPolicy.route)
+                        }
+                }
             )
         }
 
@@ -136,7 +168,7 @@ fun RegisterScreen(
         }
 
         PrimaryButton(
-            text = "Create Account",
+            text = stringResource(R.string.auth_register_title),
             modifier = Modifier.fillMaxWidth(),
             enabled = !state.isLoading,
             onClick = {
@@ -187,7 +219,13 @@ private fun PasswordStrengthBar(password: String) {
         password.isNotEmpty() -> 1
         else -> 0
     }
-    val labels = listOf("", "Weak", "Medium", "Strong", "Strong")
+    val labels = listOf(
+        "",
+        stringResource(R.string.auth_password_strength_weak),
+        stringResource(R.string.auth_password_strength_medium),
+        stringResource(R.string.auth_password_strength_strong),
+        stringResource(R.string.auth_password_strength_strong)
+    )
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -215,7 +253,7 @@ private fun PasswordStrengthBar(password: String) {
     }
     if (password.isNotEmpty() && labels[strength].isNotEmpty()) {
         Text(
-            text = labels[strength] + " strength",
+            text = stringResource(R.string.auth_password_strength_label, labels[strength]),
             style = MaterialTheme.typography.labelSmall,
             color = CropGuardColors.Muted
         )

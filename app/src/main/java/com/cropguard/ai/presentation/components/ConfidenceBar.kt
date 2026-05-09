@@ -12,9 +12,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.cropguard.ai.R
 import com.cropguard.ai.presentation.theme.CropGuardColors
 import kotlin.math.roundToInt
 
@@ -25,6 +27,7 @@ fun ConfidenceBar(
     modifier: Modifier = Modifier,
     showLabel: Boolean = true
 ) {
+    val context = LocalContext.current
     var started by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { started = true }
 
@@ -37,7 +40,7 @@ fun ConfidenceBar(
     val pct = (confidence * 100).roundToInt()
 
     Column(modifier = modifier.semantics {
-        contentDescription = "Confidence: $pct percent"
+        contentDescription = context.getString(R.string.accessibility_confidence_bar, pct)
     }) {
         if (showLabel) {
             Row(

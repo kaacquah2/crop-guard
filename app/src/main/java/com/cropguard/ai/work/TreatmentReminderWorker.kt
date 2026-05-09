@@ -47,14 +47,14 @@ class TreatmentReminderWorker @AssistedInject constructor(
         )
 
         val title = when (day) {
-            1 -> "🌱 Day 1 Treatment Reminder"
-            3 -> "🔍 Day 3 Check-In"
-            else -> "✅ Day 7 Final Check"
+            1 -> context.getString(R.string.notification_reminder_title_day1)
+            3 -> context.getString(R.string.notification_reminder_title_day3)
+            else -> context.getString(R.string.notification_reminder_title_day7)
         }
         val body = when (day) {
-            1 -> "Have you applied the first treatment for $diseaseName? Tap to review the steps."
-            3 -> "It's been 3 days. Re-scan your $diseaseName leaf to track recovery progress."
-            else -> "7 days have passed. Scan your leaf to check if $diseaseName has cleared."
+            1 -> context.getString(R.string.notification_reminder_body_day1, diseaseName)
+            3 -> context.getString(R.string.notification_reminder_body_day3, diseaseName)
+            else -> context.getString(R.string.notification_reminder_body_day7, diseaseName)
         }
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
@@ -77,10 +77,10 @@ class TreatmentReminderWorker @AssistedInject constructor(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Treatment Reminders",
+                context.getString(R.string.notification_channel_reminders),
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Reminders to track your crop disease treatment progress"
+                description = context.getString(R.string.notification_channel_reminders_desc)
             }
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             manager.createNotificationChannel(channel)

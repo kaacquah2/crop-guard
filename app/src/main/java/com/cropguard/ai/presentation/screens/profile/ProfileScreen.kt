@@ -3,20 +3,16 @@ package com.cropguard.ai.presentation.screens.profile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.HighQuality
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Logout
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -53,12 +49,14 @@ import com.cropguard.ai.presentation.theme.maxReadableContentWidth
 import com.cropguard.ai.presentation.theme.minimumTouchTarget
 import com.cropguard.ai.presentation.theme.rememberDeviceClass
 import com.cropguard.ai.presentation.theme.screenHorizontalPadding
+import com.cropguard.ai.util.ScreenSecurityConfiner
 
 @Composable
 fun ProfileScreen(
     navController: NavHostController,
     viewModel: ProfileViewModel = hiltViewModel()
 ) {
+    ScreenSecurityConfiner()
     val state by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     var showProDetails by remember { mutableStateOf(false) }
@@ -126,7 +124,12 @@ fun ProfileScreen(
                             contentScale = ContentScale.Crop
                         )
                     } else {
-                        Text(text = "\uD83D\uDC68\u200D\uD83C\uDF3E", style = MaterialTheme.typography.headlineMedium)
+                        Icon(
+                            imageVector = Icons.Default.Person,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(40.dp)
+                        )
                     }
                 }
                 Text(
@@ -234,7 +237,7 @@ fun ProfileScreen(
                     )
                 }
                 CropGuardCard(modifier = Modifier.fillMaxWidth()) {
-                        SectionLabel(text = "ACCOUNT", modifier = Modifier.padding(bottom = 8.dp))
+                        SectionLabel(text = stringResource(R.string.profile_section_account), modifier = Modifier.padding(bottom = 8.dp))
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -251,15 +254,15 @@ fun ProfileScreen(
                                 .background(CropGuardColors.SurfaceVariant),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(text = "\uD83D\uDC64", style = MaterialTheme.typography.bodyMedium)
+                            Icon(Icons.Default.Person, contentDescription = null, tint = CropGuardColors.Primary, modifier = Modifier.size(18.dp))
                         }
                         Text(
-                            text = "Edit Profile",
+                            text = stringResource(R.string.profile_edit_profile),
                             style = MaterialTheme.typography.bodyMedium,
                             color = CropGuardColors.OnBackground,
                             modifier = Modifier.weight(1f)
                         )
-                        Text(text = "\u2192", style = MaterialTheme.typography.bodySmall, color = CropGuardColors.Muted)
+                        Icon(Icons.Default.ArrowForward, contentDescription = null, tint = CropGuardColors.Muted, modifier = Modifier.size(16.dp))
                         }
                         Row(
                             modifier = Modifier
@@ -277,15 +280,15 @@ fun ProfileScreen(
                                     .background(CropGuardColors.SurfaceVariant),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(text = "\uD83D\uDD12", style = MaterialTheme.typography.bodyMedium)
+                                Icon(Icons.Default.Lock, contentDescription = null, tint = CropGuardColors.Primary, modifier = Modifier.size(18.dp))
                             }
                             Text(
-                                text = "Privacy & Security",
+                                text = stringResource(R.string.profile_privacy_security),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = CropGuardColors.OnBackground,
                                 modifier = Modifier.weight(1f)
                             )
-                            Text(text = "\u2192", style = MaterialTheme.typography.bodySmall, color = CropGuardColors.Muted)
+                            Icon(Icons.Default.ArrowForward, contentDescription = null, tint = CropGuardColors.Muted, modifier = Modifier.size(16.dp))
                         }
                         Row(
                             modifier = Modifier
@@ -303,7 +306,7 @@ fun ProfileScreen(
                                     .background(CropGuardColors.SurfaceVariant),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(text = "\u2699\uFE0F", style = MaterialTheme.typography.bodyMedium)
+                                Icon(Icons.Default.Settings, contentDescription = null, tint = CropGuardColors.Primary, modifier = Modifier.size(18.dp))
                             }
                             Text(
                                 text = stringResource(R.string.settings_title),
@@ -311,7 +314,7 @@ fun ProfileScreen(
                                 color = CropGuardColors.OnBackground,
                                 modifier = Modifier.weight(1f)
                             )
-                            Text(text = "\u2192", style = MaterialTheme.typography.bodySmall, color = CropGuardColors.Muted)
+                            Icon(Icons.Default.ArrowForward, contentDescription = null, tint = CropGuardColors.Muted, modifier = Modifier.size(16.dp))
                         }
                         Row(
                             modifier = Modifier
@@ -329,7 +332,7 @@ fun ProfileScreen(
                                     .background(CropGuardColors.SurfaceVariant),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(text = "\uD83D\uDCDA", style = MaterialTheme.typography.bodyMedium)
+                                Icon(Icons.Default.Book, contentDescription = null, tint = CropGuardColors.Primary, modifier = Modifier.size(18.dp))
                             }
                             Text(
                                 text = stringResource(R.string.profile_disease_library),
@@ -337,19 +340,16 @@ fun ProfileScreen(
                                 color = CropGuardColors.OnBackground,
                                 modifier = Modifier.weight(1f)
                             )
-                            Text(text = "\u2192", style = MaterialTheme.typography.bodySmall, color = CropGuardColors.Muted)
+                            Icon(Icons.Default.ArrowForward, contentDescription = null, tint = CropGuardColors.Muted, modifier = Modifier.size(16.dp))
                         }
                 }
                 CropGuardCard(modifier = Modifier.fillMaxWidth()) {
-                        SectionLabel(text = "PREFERENCES", modifier = Modifier.padding(bottom = 8.dp))
-                        PreferenceRow(icon = "\uD83D\uDD14", title = "Disease Alerts", checked = state.alertsEnabled, onCheckedChange = viewModel::onAlertsToggled)
-                        PreferenceRow(icon = "\uD83D\uDCF4", title = "Offline Mode", checked = state.offlineMode, onCheckedChange = viewModel::onOfflineModeToggled)
-                        PreferenceRow(icon = "\uD83D\uDD2C", title = "High Quality Scan", checked = state.highQualityScans, onCheckedChange = viewModel::onHighQualityToggled)
+                        SectionLabel(text = stringResource(R.string.profile_section_preferences), modifier = Modifier.padding(bottom = 8.dp))
+                        PreferenceRow(icon = Icons.Default.Notifications, title = stringResource(R.string.profile_disease_alerts), checked = state.alertsEnabled, onCheckedChange = viewModel::onAlertsToggled)
+                        PreferenceRow(icon = Icons.Default.WifiOff, title = stringResource(R.string.profile_offline_mode), checked = state.offlineMode, onCheckedChange = viewModel::onOfflineModeToggled)
+                        PreferenceRow(icon = Icons.Default.HighQuality, title = stringResource(R.string.profile_high_quality_scan), checked = state.highQualityScans, onCheckedChange = viewModel::onHighQualityToggled)
                 }
-                Text(
-                    text = "\uD83D\uDD1A Sign Out",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = CropGuardColors.Error,
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .minimumTouchTarget()
@@ -357,8 +357,17 @@ fun ProfileScreen(
                             viewModel.onSignOut {
                                 navController.navigate(NavRoute.Login.route) { popUpTo(0) { inclusive = true } }
                             }
-                        }
-                )
+                        },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(Icons.Default.Logout, contentDescription = null, tint = CropGuardColors.Error, modifier = Modifier.size(20.dp))
+                    Text(
+                        text = stringResource(R.string.profile_sign_out),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = CropGuardColors.Error
+                    )
+                }
             }
         }
     }
@@ -383,7 +392,7 @@ private fun ProfileStatCell(value: String, label: String) {
 
 @Composable
 private fun PreferenceRow(
-    icon: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
@@ -402,7 +411,7 @@ private fun PreferenceRow(
                 .background(CropGuardColors.SurfaceVariant),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = icon, style = MaterialTheme.typography.bodyMedium)
+            Icon(imageVector = icon, contentDescription = null, tint = CropGuardColors.Primary, modifier = Modifier.size(18.dp))
         }
         Text(
             text = title,

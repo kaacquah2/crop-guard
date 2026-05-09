@@ -23,6 +23,8 @@ import com.cropguard.ai.presentation.screens.login.LoginScreen
 import com.cropguard.ai.presentation.screens.onboarding.OnboardingScreen
 import com.cropguard.ai.presentation.screens.outbreakmap.OutbreakMapScreen
 import com.cropguard.ai.presentation.screens.profile.ProfileScreen
+import com.cropguard.ai.presentation.screens.legal.PrivacyPolicyScreen
+import com.cropguard.ai.presentation.screens.legal.TermsOfServiceScreen
 import com.cropguard.ai.presentation.screens.register.RegisterScreen
 import com.cropguard.ai.presentation.screens.result.LowConfidenceScreen
 import com.cropguard.ai.presentation.screens.result.ResultScreen
@@ -178,7 +180,7 @@ fun CropGuardNavGraph(
             }
 
             composable(NavRoute.Settings.route) {
-                SettingsScreen()
+                SettingsScreen(navController = navController)
             }
 
             // Advanced Features
@@ -196,6 +198,14 @@ fun CropGuardNavGraph(
 
             composable(NavRoute.Achievements.route) {
                 com.cropguard.ai.presentation.screens.achievements.AchievementScreen(navController = navController)
+            }
+
+            composable(NavRoute.PrivacyPolicy.route) {
+                PrivacyPolicyScreen(navController = navController)
+            }
+
+            composable(NavRoute.TermsOfService.route) {
+                TermsOfServiceScreen(navController = navController)
             }
         }
     }
