@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "CropGuard"
 include(":app")
+include(":benchmark")

@@ -5,8 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.cropguard.ai.data.local.preferences.SessionPreferencesDataSource
 import com.cropguard.ai.domain.model.ScanResult
 import com.cropguard.ai.domain.model.ScanSeverity
-import com.cropguard.ai.domain.repository.SettingsRepository
-import com.cropguard.ai.domain.repository.TreatmentCompletionRepository
+import com.cropguard.ai.domain.usecase.settings.ObserveOfflineModeUseCase
+import com.cropguard.ai.domain.usecase.treatment.ObserveTreatmentCompletionsUseCase
+import com.cropguard.ai.domain.usecase.treatment.SetTreatmentCompletedUseCase
 import com.cropguard.ai.domain.usecase.connectivity.ObserveNetworkConnectivityUseCase
 import com.cropguard.ai.domain.usecase.scan.GetScanHistoryUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -39,10 +40,11 @@ data class TreatmentTrackerUiState(
 @HiltViewModel
 class TreatmentTrackerViewModel @Inject constructor(
     private val getScanHistoryUseCase: GetScanHistoryUseCase,
-    private val treatmentCompletionRepository: TreatmentCompletionRepository,
+    private val observeTreatmentCompletionsUseCase: ObserveTreatmentCompletionsUseCase,
+    private val setTreatmentCompletedUseCase: SetTreatmentCompletedUseCase,
     private val sessionPreferencesDataSource: SessionPreferencesDataSource,
     observeNetworkConnectivityUseCase: ObserveNetworkConnectivityUseCase,
-    settingsRepository: SettingsRepository,
+    observeOfflineModeUseCase: ObserveOfflineModeUseCase,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(TreatmentTrackerUiState())
     val uiState: StateFlow<TreatmentTrackerUiState> = _uiState.asStateFlow()
@@ -51,7 +53,7 @@ class TreatmentTrackerViewModel @Inject constructor(
         viewModelScope.launch {
             combine(
                 observeNetworkConnectivityUseCase(),
-                settingsRepository.observeOfflineMode(),
+                observeOfflineModeUseCase(),
             ) { isOnline, offlinePref ->
                 !isOnline || offlinePref
             }.collect { offline ->
@@ -65,7 +67,7 @@ class TreatmentTrackerViewModel @Inject constructor(
                 } else {
                     combine(
                         getScanHistoryUseCase(),
-                        treatmentCompletionRepository.observeCompletedScanIds(userId),
+                        observeTreatmentCompletionsUseCase(userId),
                     ) { scans, completed ->
                         scans to completed
                     }
@@ -87,7 +89,7 @@ class TreatmentTrackerViewModel @Inject constructor(
             val userId = sessionPreferencesDataSource.currentUserId.first()
             if (userId.isNullOrBlank()) return@launch
             val done = _uiState.value.tasks.find { it.id == taskId }?.done != true
-            treatmentCompletionRepository.setCompleted(userId, taskId, done)
+            setTreatmentCompletedUseCase(userId, taskId, done)
         }
     }
 

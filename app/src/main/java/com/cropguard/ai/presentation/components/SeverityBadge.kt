@@ -2,6 +2,7 @@ package com.cropguard.ai.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,9 +17,11 @@ fun SeverityBadge(
     modifier: Modifier = Modifier
 ) {
     val (containerColor, contentColor) = when (severity.lowercase()) {
-        "healthy" -> CropGuardColors.Primary to CropGuardColors.OnBackground
-        "diseased" -> CropGuardColors.Error to CropGuardColors.OnBackground
-        "warning" -> CropGuardColors.Warning to CropGuardColors.Background
+        "healthy" -> CropGuardColors.Primary to Color.White
+        "early" -> CropGuardColors.SeverityEarly to Color.White
+        "moderate" -> CropGuardColors.SeverityModerate to Color.White
+        "severe" -> CropGuardColors.SeveritySevere to Color.White
+        "warning" -> CropGuardColors.Warning to Color.Black
         else -> CropGuardColors.SurfaceVariant to CropGuardColors.OnBackground
     }
     Text(

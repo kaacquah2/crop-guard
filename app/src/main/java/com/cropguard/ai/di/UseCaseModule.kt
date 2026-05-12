@@ -34,6 +34,30 @@ import com.cropguard.ai.domain.usecase.meta.GetTipsUseCase
 import com.cropguard.ai.domain.usecase.user.GetUserProfileUseCase
 import com.cropguard.ai.domain.usecase.user.GetUserStatsUseCase
 import com.cropguard.ai.domain.usecase.user.UpdateUserProfileUseCase
+import com.cropguard.ai.domain.usecase.settings.ObserveLargeTextModeUseCase
+import com.cropguard.ai.domain.usecase.settings.SetLargeTextModeUseCase
+import com.cropguard.ai.domain.usecase.settings.ObserveShowConfidenceUseCase
+import com.cropguard.ai.domain.usecase.settings.SetShowConfidenceUseCase
+import com.cropguard.ai.domain.usecase.settings.ObserveOfflineModeUseCase
+import com.cropguard.ai.domain.usecase.settings.SetOfflineModeUseCase
+import com.cropguard.ai.domain.usecase.settings.ObserveHighQualityScansUseCase
+import com.cropguard.ai.domain.usecase.settings.SetHighQualityScansUseCase
+import com.cropguard.ai.domain.usecase.auth.DeleteAccountUseCase
+import com.cropguard.ai.domain.usecase.auth.SignInWithGoogleUseCase
+import com.cropguard.ai.domain.usecase.auth.SignInAnonymouslyUseCase
+import com.cropguard.ai.domain.usecase.auth.ObserveAuthStateUseCase
+import com.cropguard.ai.domain.usecase.history.GetDetectionsByIdsUseCase
+import com.cropguard.ai.domain.usecase.field.ObserveFieldsUseCase
+import com.cropguard.ai.domain.usecase.field.AddFieldUseCase
+import com.cropguard.ai.domain.usecase.field.DeleteFieldUseCase
+import com.cropguard.ai.domain.usecase.treatment.ObserveTreatmentCompletionsUseCase
+import com.cropguard.ai.domain.usecase.treatment.SetTreatmentCompletedUseCase
+import com.cropguard.ai.domain.usecase.community.ToggleLikeUseCase
+import com.cropguard.ai.domain.usecase.community.ReportPostUseCase
+import com.cropguard.ai.domain.usecase.history.GetStatsSummaryUseCase
+import com.cropguard.ai.domain.usecase.achievements.CheckAndUnlockAchievementUseCase
+import com.cropguard.ai.domain.usecase.achievements.ObserveAchievementsUseCase
+import com.cropguard.ai.domain.usecase.achievements.SeedAchievementsUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -84,4 +108,37 @@ object UseCaseModule {
     @Provides @Singleton fun provideObserveNetworkConnectivityUseCase(repo: com.cropguard.ai.domain.repository.ConnectivityRepository) = ObserveNetworkConnectivityUseCase(repo)
     @Provides @Singleton fun provideIncrementScanCountUseCase(repo: com.cropguard.ai.domain.repository.SettingsRepository) = IncrementScanCountUseCase(repo)
     @Provides @Singleton fun provideShouldPromptReviewUseCase(repo: com.cropguard.ai.domain.repository.SettingsRepository) = ShouldPromptReviewUseCase(repo)
+    @Provides @Singleton fun provideGetDetectionByIdUseCase(repo: com.cropguard.ai.domain.repository.DetectionRepository) =
+        com.cropguard.ai.domain.usecase.history.GetDetectionByIdUseCase(repo)
+
+    @Provides @Singleton fun provideObserveLargeTextModeUseCase(repo: com.cropguard.ai.data.repository.PreferencesRepository) = ObserveLargeTextModeUseCase(repo)
+    @Provides @Singleton fun provideSetLargeTextModeUseCase(repo: com.cropguard.ai.data.repository.PreferencesRepository) = SetLargeTextModeUseCase(repo)
+    @Provides @Singleton fun provideObserveShowConfidenceUseCase(repo: com.cropguard.ai.data.repository.PreferencesRepository) = ObserveShowConfidenceUseCase(repo)
+    @Provides @Singleton fun provideSetShowConfidenceUseCase(repo: com.cropguard.ai.data.repository.PreferencesRepository) = SetShowConfidenceUseCase(repo)
+    @Provides @Singleton fun provideObserveOfflineModeUseCase(repo: com.cropguard.ai.domain.repository.SettingsRepository) = ObserveOfflineModeUseCase(repo)
+    @Provides @Singleton fun provideSetOfflineModeUseCase(repo: com.cropguard.ai.domain.repository.SettingsRepository) = SetOfflineModeUseCase(repo)
+    @Provides @Singleton fun provideObserveHighQualityScansUseCase(repo: com.cropguard.ai.domain.repository.SettingsRepository) = ObserveHighQualityScansUseCase(repo)
+    @Provides @Singleton fun provideSetHighQualityScansUseCase(repo: com.cropguard.ai.domain.repository.SettingsRepository) = SetHighQualityScansUseCase(repo)
+    
+    @Provides @Singleton fun provideDeleteAccountUseCase(repo: com.cropguard.ai.domain.repository.AuthRepository) = DeleteAccountUseCase(repo)
+    @Provides @Singleton fun provideSignInWithGoogleUseCase(repo: com.cropguard.ai.domain.repository.AuthRepository) = SignInWithGoogleUseCase(repo)
+    @Provides @Singleton fun provideSignInAnonymouslyUseCase(repo: com.cropguard.ai.domain.repository.AuthRepository) = SignInAnonymouslyUseCase(repo)
+    @Provides @Singleton fun provideObserveAuthStateUseCase(repo: com.cropguard.ai.domain.repository.AuthRepository) = ObserveAuthStateUseCase(repo)
+    
+    @Provides @Singleton fun provideGetDetectionsByIdsUseCase(repo: com.cropguard.ai.domain.repository.DetectionRepository) = GetDetectionsByIdsUseCase(repo)
+    
+    @Provides @Singleton fun provideObserveFieldsUseCase(repo: com.cropguard.ai.domain.repository.FieldRepository) = ObserveFieldsUseCase(repo)
+    @Provides @Singleton fun provideAddFieldUseCase(repo: com.cropguard.ai.domain.repository.FieldRepository) = AddFieldUseCase(repo)
+    @Provides @Singleton fun provideDeleteFieldUseCase(repo: com.cropguard.ai.domain.repository.FieldRepository) = DeleteFieldUseCase(repo)
+    
+    @Provides @Singleton fun provideObserveTreatmentCompletionsUseCase(repo: com.cropguard.ai.domain.repository.TreatmentCompletionRepository) = ObserveTreatmentCompletionsUseCase(repo)
+    @Provides @Singleton fun provideSetTreatmentCompletedUseCase(repo: com.cropguard.ai.domain.repository.TreatmentCompletionRepository) = SetTreatmentCompletedUseCase(repo)
+    
+    @Provides @Singleton fun provideToggleLikeUseCase(repo: com.cropguard.ai.domain.repository.CommunityRepository) = ToggleLikeUseCase(repo)
+    @Provides @Singleton fun provideReportPostUseCase(repo: com.cropguard.ai.domain.repository.CommunityRepository) = ReportPostUseCase(repo)
+    
+    @Provides @Singleton fun provideGetStatsSummaryUseCase(repo: com.cropguard.ai.domain.repository.DetectionRepository) = GetStatsSummaryUseCase(repo)
+    @Provides @Singleton fun provideCheckAndUnlockAchievementUseCase(repo: com.cropguard.ai.domain.repository.AchievementRepository) = CheckAndUnlockAchievementUseCase(repo)
+    @Provides @Singleton fun provideObserveAchievementsUseCase(repo: com.cropguard.ai.domain.repository.AchievementRepository) = ObserveAchievementsUseCase(repo)
+    @Provides @Singleton fun provideSeedAchievementsUseCase(repo: com.cropguard.ai.domain.repository.AchievementRepository) = SeedAchievementsUseCase(repo)
 }

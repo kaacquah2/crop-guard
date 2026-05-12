@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.ktlint)
+    alias(libs.plugins.baselineprofile)
+    id("app.cash.paparazzi") version "1.3.4"
 }
 
 android {
@@ -23,6 +25,8 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+
+        buildConfigField("String", "MODEL_HASH", "\"27e27662f7cfddfe7609d5a61a894fdf6ff5f1d6f466dc6a0bf813acd04f87e0\"")
     }
 
     signingConfigs {
@@ -42,7 +46,7 @@ android {
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
@@ -55,6 +59,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.14"
@@ -87,6 +92,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.profileinstaller)
 
     // Jetpack Compose
     implementation(platform(libs.compose.bom))
@@ -144,6 +150,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.accompanist.permissions)
     implementation(libs.rootbeer.lib)
+    implementation(libs.osmdroid.android)
 
     // Testing
     testImplementation(libs.junit)
@@ -154,4 +161,5 @@ dependencies {
     androidTestImplementation(libs.compose.ui.test.junit4)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
+    testImplementation("app.cash.paparazzi:paparazzi:1.3.4")
 }

@@ -48,7 +48,10 @@ fun OnboardingScreen(
                     0 -> OnboardingPage(
                         icon = Icons.Default.Eco,
                         title = stringResource(R.string.onboarding_title_1),
-                        body = stringResource(R.string.onboarding_body_1)
+                        body = stringResource(R.string.onboarding_body_1),
+                        showLanguagePicker = true,
+                        currentLanguage = viewModel.currentLanguage.collectAsState().value,
+                        onLanguageSelected = { viewModel.setLanguage(it) }
                     )
                     1 -> OnboardingPage(
                         icon = Icons.Default.CameraAlt,
@@ -122,7 +125,10 @@ fun OnboardingScreen(
 fun OnboardingPage(
     icon: ImageVector,
     title: String,
-    body: String
+    body: String,
+    showLanguagePicker: Boolean = false,
+    currentLanguage: com.cropguard.ai.util.LanguageManager.Language? = null,
+    onLanguageSelected: (com.cropguard.ai.util.LanguageManager.Language) -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -155,5 +161,30 @@ fun OnboardingPage(
                 color = CropGuardColors.OnBackgroundSecondary
             )
         )
+
+        if (showLanguagePicker && currentLanguage != null) {
+            Spacer(Modifier.height(40.dp))
+            Text(
+                stringResource(R.string.settings_language_select),
+                style = MaterialTheme.typography.labelMedium,
+                color = CropGuardColors.Primary
+            )
+            Spacer(Modifier.height(12.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                com.cropguard.ai.util.LanguageManager.Language.values().take(2).forEach { language ->
+                    FilterChip(
+                        selected = language == currentLanguage,
+                        onClick = { onLanguageSelected(language) },
+                        label = { Text(language.displayName) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = CropGuardColors.Primary,
+                            selectedLabelColor = Color.White
+                        )
+                    )
+                }
+            }
+        }
     }
 }

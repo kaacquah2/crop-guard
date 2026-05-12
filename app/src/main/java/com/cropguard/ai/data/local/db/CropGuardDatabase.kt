@@ -26,8 +26,10 @@ import com.cropguard.ai.data.local.AchievementEntity
         TreatmentCompletionEntity::class,
         DetectionEntity::class,
         AchievementEntity::class,
+        com.cropguard.ai.data.local.entity.FeedbackEntity::class,
+        com.cropguard.ai.data.local.entity.FieldEntity::class
     ],
-    version = 8,
+    version = 10,
     exportSchema = true
 )
 abstract class CropGuardDatabase : RoomDatabase() {
@@ -49,5 +51,9 @@ abstract class CropGuardDatabase : RoomDatabase() {
     abstract fun detectionDao(): DetectionDao
 
     abstract fun achievementDao(): AchievementDao
+
+    abstract fun feedbackDao(): com.cropguard.ai.data.local.dao.FeedbackDao
+
+    abstract fun fieldDao(): com.cropguard.ai.data.local.dao.FieldDao
 }
 

@@ -2,7 +2,7 @@ package com.cropguard.ai.presentation.screens.splash
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.cropguard.ai.data.repository.PreferencesRepository
+import com.cropguard.ai.domain.usecase.settings.GetOnboardingCompletedUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SplashViewModel @Inject constructor(
-    private val preferencesRepository: PreferencesRepository
+    private val getOnboardingCompletedUseCase: GetOnboardingCompletedUseCase
 ) : ViewModel() {
 
     private val _onboardingComplete = MutableStateFlow<Boolean?>(null)
@@ -26,7 +26,7 @@ class SplashViewModel @Inject constructor(
             
             // Race between preference fetch and 5s timeout
             val result = kotlinx.coroutines.withTimeoutOrNull(3500) {
-                preferencesRepository.onboardingComplete.first()
+                getOnboardingCompletedUseCase().first()
             }
             
             // Fallback to false (assuming onboarding/login needed) if timeout occurs

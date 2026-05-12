@@ -17,9 +17,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import coil.compose.AsyncImage
 import com.cropguard.ai.R
 import com.cropguard.ai.presentation.components.CropGuardCard
 import com.cropguard.ai.presentation.components.CropGuardTextField
@@ -39,6 +54,12 @@ fun CommunityScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val deviceClass = rememberDeviceClass()
     val screenPadding = deviceClass.screenHorizontalPadding()
+
+    val imagePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        viewModel.onImageSelected(uri?.toString())
+    }
 
     Column(
         modifier = Modifier
@@ -73,13 +94,31 @@ fun CommunityScreen(
                     label = stringResource(R.string.community_post_label),
                     placeholder = stringResource(R.string.community_post_placeholder),
                 )
-                PrimaryButton(
-                    text = stringResource(R.string.community_post_button),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = screenPadding),
-                    onClick = viewModel::postUpdate,
-                )
+                if (state.selectedImageUri != null) {
+                    AsyncImage(
+                        model = state.selectedImageUri,
+                        contentDescription = "Selected image",
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(200.dp)
+                            .padding(vertical = 8.dp)
+                            .clip(RoundedCornerShape(8.dp)),
+                        contentScale = ContentScale.Crop
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = { imagePickerLauncher.launch("image/*") }) {
+                        Icon(Icons.Default.Image, contentDescription = "Attach image", tint = CropGuardColors.Primary)
+                    }
+                    PrimaryButton(
+                        text = stringResource(R.string.community_post_button),
+                        onClick = viewModel::postUpdate,
+                    )
+                }
                 if (!state.errorMessage.isNullOrBlank()) {
                     Text(
                         text = state.errorMessage.orEmpty(),
@@ -108,12 +147,37 @@ fun CommunityScreen(
                             style = MaterialTheme.typography.labelSmall,
                             color = CropGuardColors.Muted,
                         )
+                        if (post.imageUri != null) {
+                            AsyncImage(
+                                model = post.imageUri,
+                                contentDescription = "Attached image",
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(200.dp)
+                                    .padding(top = 8.dp)
+                                    .clip(RoundedCornerShape(8.dp)),
+                                contentScale = ContentScale.Crop
+                            )
+                        }
                         Text(
                             text = post.body,
                             style = MaterialTheme.typography.bodySmall,
                             color = CropGuardColors.OnBackground,
                             modifier = Modifier.padding(top = 6.dp),
                         )
+                        if (post.expertResponse != null) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 12.dp)
+                                    .background(CropGuardColors.HealthyBg, RoundedCornerShape(8.dp))
+                                    .padding(12.dp)
+                            ) {
+                                Text("Expert Response", style = MaterialTheme.typography.labelMedium, color = CropGuardColors.Healthy)
+                                Spacer(Modifier.height(4.dp))
+                                Text(post.expertResponse, style = MaterialTheme.typography.bodySmall, color = CropGuardColors.OnBackground)
+                            }
+                        }
                     }
                 }
             }

@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import com.cropguard.ai.data.local.preferences.SessionPreferencesDataSource
 import com.cropguard.ai.ml.CropDiseaseClassifier
 import com.cropguard.ai.domain.model.DetectionResult
+import com.cropguard.ai.domain.model.ScanSeverity
 import com.cropguard.ai.domain.repository.DetectionRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -18,27 +19,47 @@ import javax.inject.Inject
  */
 class AnalyzeScanUseCase @Inject constructor(
     private val classifier: CropDiseaseClassifier,
+    private val segmenter: LeafSegmenter,
     private val repository: DetectionRepository,
     private val sessionPrefs: SessionPreferencesDataSource
 ) {
     suspend operator fun invoke(bitmap: Bitmap, imagePath: String): DetectionResult = withContext(Dispatchers.Default) {
-        val classification = classifier.classify(bitmap, imagePath)
+        // Step 1: Segment leaf from background
+        val segmentedBitmap = segmenter.segment(bitmap)
+        
+        // Step 2: Classify segmented leaf
+        val classification = classifier.classify(segmentedBitmap, imagePath)
         
         val currentUserId = sessionPrefs.currentUserId.first()
         val fallbackUserId = sessionPrefs.fallbackUserId.first()
         val userId = currentUserId ?: fallbackUserId ?: "guest"
         
-        // Recycle the bitmap as soon as inference is done to free up memory (3-8MB per scan)
+        // Recycle the bitmaps as soon as inference is done to free up memory
         if (!bitmap.isRecycled) {
             bitmap.recycle()
         }
+        if (segmentedBitmap != bitmap && !segmentedBitmap.isRecycled) {
+            segmentedBitmap.recycle()
+        }
         
+        val severity = if (classification.isHealthy) {
+            ScanSeverity.HEALTHY
+        } else {
+            when {
+                classification.confidence >= 0.90f -> ScanSeverity.SEVERE
+                classification.confidence >= 0.75f -> ScanSeverity.MODERATE
+                classification.confidence >= 0.60f -> ScanSeverity.EARLY
+                else -> ScanSeverity.UNCLEAR
+            }
+        }
+
         val result = DetectionResult(
             userId = userId,
             imagePath = imagePath,
             diseaseLabel = classification.label,
             displayName = classification.diseaseInfo.displayName.ifBlank { classification.label },
             confidence = classification.confidence,
+            severity = severity,
             isHealthy = classification.isHealthy,
             cropType = classification.diseaseInfo.cropType,
             cause = classification.diseaseInfo.cause,

@@ -9,4 +9,8 @@ object ScanSeverity {
     const val WARNING = "warning"
     /** Model top score below confidence threshold — result is uncertain / not actionable as a firm diagnosis. */
     const val UNCLEAR = "unclear"
+    
+    const val EARLY = "early"
+    const val MODERATE = "moderate"
+    const val SEVERE = "severe"
 }

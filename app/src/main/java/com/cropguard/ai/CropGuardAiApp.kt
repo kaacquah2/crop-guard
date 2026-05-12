@@ -40,10 +40,13 @@ class CropGuardAiApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        com.cropguard.ai.util.NotificationHelper.createNotificationChannel(this)
         applicationScope.launch {
             appForegroundBootstrap.runStartupTasks()
         }
         scheduleScanSync()
+        com.cropguard.ai.data.remote.worker.SeasonalAlertWorker.enqueue(this)
+        com.cropguard.ai.data.remote.worker.ScanReminderWorker.enqueue(this)
     }
 
     private fun scheduleScanSync() {

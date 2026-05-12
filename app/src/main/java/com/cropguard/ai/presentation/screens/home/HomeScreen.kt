@@ -2,20 +2,37 @@ package com.cropguard.ai.presentation.screens.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.PhotoLibrary
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,8 +46,16 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.cropguard.ai.R
 import com.cropguard.ai.domain.model.DetectionResult
+import com.cropguard.ai.domain.usecase.meta.GetTipsUseCase
 import com.cropguard.ai.domain.usecase.stats.FarmStats
-import com.cropguard.ai.presentation.components.*
+import com.cropguard.ai.presentation.components.AnimatedCounter
+import com.cropguard.ai.presentation.components.BadgeStatus
+import com.cropguard.ai.presentation.components.CropGuardCard
+import com.cropguard.ai.presentation.components.FarmHealthRing
+import com.cropguard.ai.presentation.components.PrimaryButton
+import com.cropguard.ai.presentation.components.SecondaryButton
+import com.cropguard.ai.presentation.components.SectionLabel
+import com.cropguard.ai.presentation.components.StatusBadge
 import com.cropguard.ai.presentation.theme.CropGuardColors
 import java.io.File
 import java.text.SimpleDateFormat
@@ -43,14 +68,13 @@ fun HomeScreen(
     onNavigateToHistory: () -> Unit,
     onNavigateToAchievements: () -> Unit,
     onNavigateToResult: (Int) -> Unit,
+    onNavigateToCommunity: () -> Unit,
+    onNavigateToMap: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
-    val recentScans by viewModel.recentScans.collectAsState()
-    val stats by viewModel.stats.collectAsState()
-    val weatherSummary by viewModel.weatherSummary.collectAsState()
-    val isWeatherLoading by viewModel.isWeatherLoading.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
     val tips = stringArrayResource(R.array.daily_tips)
-    val dailyTip = tips[viewModel.getDailyTipIndex(tips.size)]
+    val dailyTip = tips[GetTipsUseCase.getDailyTipIndex(tips.size)]
 
     Scaffold(
         topBar = { HomeTopBar() }
@@ -62,31 +86,55 @@ fun HomeScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
+            if (uiState.isHighRisk) {
+                item {
+                    RiskAlertBanner(message = uiState.riskMessage)
+                }
+            }
+
             item {
                 TipCard(tip = dailyTip)
             }
 
             item {
                 WeatherCard(
-                    summary = weatherSummary,
-                    isLoading = isWeatherLoading,
+                    summary = uiState.weatherSummary,
+                    isLoading = uiState.isWeatherLoading,
                     onRetry = viewModel::refreshWeather
                 )
             }
 
             item {
-                FarmHealthCard(stats = stats, onAchievementsClick = onNavigateToAchievements)
+                FarmHealthCard(
+                    stats = uiState.stats,
+                    streak = uiState.streakCount,
+                    onAchievementsClick = onNavigateToAchievements
+                )
+            }
+
+            if (uiState.dailyTrend.isNotEmpty()) {
+                item {
+                    DiseaseTrendChart(trend = uiState.dailyTrend)
+                }
+            }
+
+            if (uiState.fields.any { it.plantingDate != null }) {
+                item {
+                    HarvestCard(fields = uiState.fields)
+                }
             }
 
             item {
                 ActionSection(
                     onScanClick = onNavigateToScanner,
                     onGalleryClick = onNavigateToGallery,
-                    onHistoryClick = onNavigateToHistory
+                    onHistoryClick = onNavigateToHistory,
+                    onCommunityClick = onNavigateToCommunity,
+                    onMapClick = onNavigateToMap
                 )
             }
 
-            if (recentScans.isNotEmpty()) {
+            if (uiState.recentScans.isNotEmpty()) {
                 item {
                     SectionHeader(
                         title = stringResource(R.string.home_recent_scans),
@@ -95,7 +143,7 @@ fun HomeScreen(
                     )
                 }
 
-                items(recentScans) { scan ->
+                items(uiState.recentScans) { scan ->
                     RecentScanRow(scan = scan, onClick = { onNavigateToResult(scan.id) })
                 }
             }
@@ -125,7 +173,30 @@ fun HomeTopBar() {
 }
 
 @Composable
-fun FarmHealthCard(stats: FarmStats, onAchievementsClick: () -> Unit) {
+fun RiskAlertBanner(message: String) {
+    CropGuardCard(
+        backgroundColor = CropGuardColors.DiseaseRedBg,
+        borderColor = CropGuardColors.DiseaseRed
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = androidx.compose.material.icons.Icons.Default.Warning,
+                contentDescription = null,
+                tint = CropGuardColors.DiseaseRed
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(
+                message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = CropGuardColors.OnBackground,
+                fontWeight = FontWeight.Medium
+            )
+        }
+    }
+}
+
+@Composable
+fun FarmHealthCard(stats: FarmStats, streak: Int, onAchievementsClick: () -> Unit) {
     CropGuardCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -136,11 +207,37 @@ fun FarmHealthCard(stats: FarmStats, onAchievementsClick: () -> Unit) {
             Spacer(Modifier.width(20.dp))
             
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.home_farm_health),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = CropGuardColors.OnBackgroundSecondary
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = stringResource(R.string.home_farm_health),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = CropGuardColors.OnBackgroundSecondary
+                    )
+                    if (streak > 0) {
+                        Spacer(Modifier.width(8.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(CropGuardColors.Primary.copy(alpha = 0.1f))
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Icon(
+                                imageVector = androidx.compose.material.icons.Icons.Default.Whatshot,
+                                contentDescription = null,
+                                tint = CropGuardColors.Primary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Text(
+                                "$streak Day Streak",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = CropGuardColors.Primary,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
                 Row(verticalAlignment = Alignment.Bottom) {
                     AnimatedCounter(
                         targetValue = stats.totalScans,
@@ -187,6 +284,56 @@ fun FarmHealthCard(stats: FarmStats, onAchievementsClick: () -> Unit) {
                     color = CropGuardColors.Primary,
                     fontWeight = FontWeight.Bold
                 )
+            }
+        }
+    }
+}
+
+@Composable
+fun DiseaseTrendChart(trend: List<com.cropguard.ai.domain.usecase.stats.DailyTrend>) {
+    Column {
+        SectionLabel("7-Day Health Trend")
+        Spacer(Modifier.height(12.dp))
+        CropGuardCard {
+            androidx.compose.foundation.Canvas(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp)
+                    .padding(horizontal = 8.dp)
+            ) {
+                val barWidth = size.width / 14
+                val space = size.width / 14
+                val maxCount = (trend.maxOf { it.healthyCount + it.diseasedCount }).coerceAtLeast(1)
+                
+                trend.forEachIndexed { index, dailyTrend ->
+                    val x = index * (barWidth + space) + space / 2
+                    val totalHeight = size.height
+                    
+                    val diseasedHeight = (dailyTrend.diseasedCount.toFloat() / maxCount) * totalHeight
+                    val healthyHeight = (dailyTrend.healthyCount.toFloat() / maxCount) * totalHeight
+                    
+                    // Diseased Bar
+                    drawRect(
+                        color = CropGuardColors.DiseaseRed,
+                        topLeft = androidx.compose.ui.geometry.Offset(x, totalHeight - diseasedHeight),
+                        size = androidx.compose.ui.geometry.Size(barWidth, diseasedHeight)
+                    )
+                    
+                    // Healthy Bar
+                    drawRect(
+                        color = CropGuardColors.Healthy,
+                        topLeft = androidx.compose.ui.geometry.Offset(x, totalHeight - diseasedHeight - healthyHeight),
+                        size = androidx.compose.ui.geometry.Size(barWidth, healthyHeight)
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text("7 Days Ago", style = MaterialTheme.typography.labelSmall, color = CropGuardColors.Muted)
+                Text("Today", style = MaterialTheme.typography.labelSmall, color = CropGuardColors.Muted)
             }
         }
     }
@@ -279,7 +426,9 @@ fun TipCard(tip: String) {
 fun ActionSection(
     onScanClick: () -> Unit,
     onGalleryClick: () -> Unit,
-    onHistoryClick: () -> Unit
+    onHistoryClick: () -> Unit,
+    onCommunityClick: () -> Unit,
+    onMapClick: () -> Unit
 ) {
     Column {
         SectionLabel(stringResource(R.string.home_what_to_do))
@@ -300,6 +449,20 @@ fun ActionSection(
             SecondaryButton(
                 text = stringResource(R.string.home_history),
                 onClick = onHistoryClick,
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(modifier = Modifier.fillMaxWidth()) {
+            SecondaryButton(
+                text = "Community",
+                onClick = onCommunityClick,
+                modifier = Modifier.weight(1f)
+            )
+            Spacer(Modifier.width(12.dp))
+            SecondaryButton(
+                text = "Outbreak Map",
+                onClick = onMapClick,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -365,5 +528,38 @@ fun RecentScanRow(scan: DetectionResult, onClick: () -> Unit) {
         StatusBadge(
             status = if (scan.isHealthy) BadgeStatus.HEALTHY else BadgeStatus.DISEASED
         )
+    }
+}
+
+@Composable
+fun HarvestCard(fields: List<com.cropguard.ai.domain.model.Field>) {
+    CropGuardCard {
+        Column {
+            Text(
+                "Harvest Countdown",
+                style = MaterialTheme.typography.labelLarge,
+                color = CropGuardColors.OnBackgroundSecondary
+            )
+            Spacer(Modifier.height(12.dp))
+            fields.filter { it.plantingDate != null }.forEach { field ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(field.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                        Text(field.cropType, style = MaterialTheme.typography.labelSmall, color = CropGuardColors.OnBackgroundSecondary)
+                    }
+                    val remaining = field.getDaysRemaining() ?: 0
+                    Text(
+                        "$remaining days",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (remaining < 7) CropGuardColors.DiseaseRed else CropGuardColors.Primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
     }
 }

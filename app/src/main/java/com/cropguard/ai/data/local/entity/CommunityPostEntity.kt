@@ -13,4 +13,6 @@ data class CommunityPostEntity(
     val tag: String,
     val createdAtMillis: Long,
     val synced: Boolean = false,
+    val imageUri: String? = null,
+    val expertResponse: String? = null,
 )

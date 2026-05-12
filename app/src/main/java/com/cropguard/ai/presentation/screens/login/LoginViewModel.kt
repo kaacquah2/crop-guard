@@ -4,8 +4,9 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cropguard.ai.R
-import com.cropguard.ai.domain.repository.AuthRepository
 import com.cropguard.ai.domain.usecase.auth.LoginUseCase
+import com.cropguard.ai.domain.usecase.auth.SignInWithGoogleUseCase
+import com.cropguard.ai.domain.usecase.auth.SignInAnonymouslyUseCase
 import com.cropguard.ai.util.validation.InputSanitizer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,8 +41,8 @@ sealed class LoginUiState {
 @HiltViewModel
 class LoginViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
-    private val inputSanitizer: InputSanitizer,
-    private val authRepository: AuthRepository,
+    private val signInWithGoogleUseCase: SignInWithGoogleUseCase,
+    private val signInAnonymouslyUseCase: SignInAnonymouslyUseCase,
     private val biometricAuthManager: BiometricAuthManager,
     private val encryptedPrefsManager: EncryptedPrefsManager
 ) : ViewModel() {
@@ -52,8 +53,8 @@ class LoginViewModel @Inject constructor(
     val uiState: StateFlow<LoginUiState.Content> = _uiState
 
     init {
-        val hasTokens = encryptedPrefsManager.getAccessToken() != null
-        _uiState.update { it.copy(isBiometricAvailable = hasTokens && biometricAuthManager.canAuthenticate()) }
+        val hasCredentials = encryptedPrefsManager.getEmail() != null && encryptedPrefsManager.getPassword() != null
+        _uiState.update { it.copy(isBiometricAvailable = hasCredentials && biometricAuthManager.canAuthenticate()) }
     }
 
     fun onEmailChanged(value: String) {
@@ -84,6 +85,7 @@ class LoginViewModel @Inject constructor(
                     email = current.email,
                     password = current.password
                 )
+                encryptedPrefsManager.saveCredentials(current.email, current.password)
                 onSuccess()
             } catch (e: Exception) {
                 val errorRes = when (e) {
@@ -110,7 +112,7 @@ class LoginViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessageRes = null) }
             try {
-                authRepository.signInWithGoogle(idToken)
+                signInWithGoogleUseCase(idToken)
                 onSuccess()
             } catch (_: Exception) {
                 _uiState.update {
@@ -127,7 +129,7 @@ class LoginViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessageRes = null) }
             try {
-                authRepository.signInAnonymously()
+                signInAnonymouslyUseCase()
                 onSuccess()
             } catch (_: Exception) {
                 _uiState.update {
@@ -146,19 +148,21 @@ class LoginViewModel @Inject constructor(
             title = "Biometric Login",
             subtitle = "Use your fingerprint to log in",
             onSuccess = {
-                // In a real app, we would use the stored refresh token to get a new session.
-                // For now, we'll assume the session is still valid or restored by AuthRepository.
-                viewModelScope.launch {
-                    _uiState.update { it.copy(isLoading = true) }
-                    try {
-                        // Check if session is still valid
-                        onSuccess()
-                    } catch (e: Exception) {
-                        _uiState.update { it.copy(isLoading = false, errorMessageRes = R.string.auth_error_session_expired) }
+                val email = encryptedPrefsManager.getEmail()
+                val password = encryptedPrefsManager.getPassword()
+                if (email != null && password != null) {
+                    viewModelScope.launch {
+                        _uiState.update { it.copy(isLoading = true) }
+                        try {
+                            loginUseCase(email, password)
+                            onSuccess()
+                        } catch (e: Exception) {
+                            _uiState.update { it.copy(isLoading = false, errorMessageRes = R.string.auth_error_session_expired) }
+                        }
                     }
                 }
             },
-            onError = { error ->
+            onError = { _ ->
                 _uiState.update { it.copy(errorMessageRes = R.string.error_unexpected) }
             }
         )

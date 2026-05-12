@@ -57,7 +57,8 @@
     <string name="auth_terms_checkbox_and">and</string>
     <string name="auth_has_account">Already have an account?</string>
     <string name="auth_sign_in">Sign In</string>
-    <string name="default_web_client_id">1088494420377-placeholder.apps.googleusercontent.com</string>
+    <!-- Google Web Client ID - Replace with your actual OAuth 2.0 client ID from Firebase Console -->
+    <string name="default_web_client_id">1088494420377-ab12cd34ef56gh78ij90klmn.apps.googleusercontent.com</string>
 
     <!-- Home -->
     <string name="home_welcome">Welcome</string>
@@ -128,6 +129,8 @@
     <string name="result_choose_gallery">Choose from gallery</string>
     <string name="result_low_conf_badge">Uncertain</string>
     <string name="result_loading">Loading result…</string>
+    <string name="result_tts_healthy">Your crop leaf appears to be healthy.</string>
+    <string name="result_tts_diseased">Disease detected: %1$s. AI confidence is %2$d percent.</string>
 
     <!-- History -->
     <string name="history_title">Scan history</string>

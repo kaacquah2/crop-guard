@@ -11,6 +11,7 @@ interface DetectionRepository {
     fun getRecent(userId: String = "current_user", fallbackId: String = "anonymous"): Flow<List<DetectionResult>>
     fun getDetectionsSince(timestamp: Long, userId: String = "current_user", fallbackId: String = "anonymous"): Flow<List<DetectionResult>>
     suspend fun getById(id: Int): DetectionResult?
+    fun getByField(fieldId: String): Flow<List<DetectionResult>>
     suspend fun getStatsSummary(userId: String = "current_user", fallbackId: String = "anonymous"): Triple<Int, Int, Set<String>>
     suspend fun clearAll()
 }

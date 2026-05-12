@@ -1,9 +1,21 @@
 package com.cropguard.ai.presentation.screens.history
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Divider
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material3.*
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -24,10 +36,15 @@ import com.cropguard.ai.presentation.theme.CropGuardColors
 fun HistoryScreen(
     onNavigateToResult: (Int) -> Unit,
     onNavigateToScanner: () -> Unit,
+    onNavigateToComparison: (Int, Int) -> Unit,
     viewModel: HistoryViewModel = hiltViewModel()
 ) {
     val detections by viewModel.detections.collectAsState()
     val selectedTab by viewModel.selectedTab.collectAsState()
+    val isSelectionMode by viewModel.isSelectionMode.collectAsState()
+    val selectedIds by viewModel.selectedIds.collectAsState()
+    val fields by viewModel.fields.collectAsState()
+    val selectedFieldId by viewModel.selectedFieldId.collectAsState()
 
     Scaffold(
         topBar = {
@@ -39,8 +56,42 @@ fun HistoryScreen(
                             Text(stringResource(R.string.history_subtitle), style = MaterialTheme.typography.labelSmall, color = CropGuardColors.OnBackgroundSecondary)
                         }
                     },
+                    actions = {
+                        IconButton(onClick = { viewModel.toggleSelectionMode() }) {
+                            Icon(
+                                imageVector = if (isSelectionMode) androidx.compose.material.icons.Icons.Default.Close else androidx.compose.material.icons.Icons.Default.Compare,
+                                contentDescription = "Toggle Comparison Mode",
+                                tint = if (isSelectionMode) CropGuardColors.Primary else CropGuardColors.OnBackground
+                            )
+                        }
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = CropGuardColors.Surface)
                 )
+                
+                // Field Filter
+                if (fields.isNotEmpty()) {
+                    ScrollableTabRow(
+                        selectedTabIndex = if (selectedFieldId == null) 0 else fields.indexOfFirst { it.id == selectedFieldId } + 1,
+                        containerColor = CropGuardColors.Surface,
+                        edgePadding = 16.dp,
+                        divider = {},
+                        indicator = {}
+                    ) {
+                        Tab(
+                            selected = selectedFieldId == null,
+                            onClick = { viewModel.setFieldFilter(null) },
+                            text = { Text("All Fields", style = MaterialTheme.typography.labelMedium) }
+                        )
+                        fields.forEach { field ->
+                            Tab(
+                                selected = selectedFieldId == field.id,
+                                onClick = { viewModel.setFieldFilter(field.id) },
+                                text = { Text(field.name, style = MaterialTheme.typography.labelMedium) }
+                            )
+                        }
+                    }
+                }
+
                 TabRow(
                     selectedTabIndex = selectedTab,
                     containerColor = CropGuardColors.Surface,
@@ -71,6 +122,20 @@ fun HistoryScreen(
                     }
                 }
             }
+        },
+        floatingActionButton = {
+            if (selectedIds.size == 2) {
+                ExtendedFloatingActionButton(
+                    text = { Text("Compare Scans") },
+                    icon = { Icon(androidx.compose.material.icons.Icons.Default.Compare, contentDescription = null) },
+                    onClick = {
+                        val ids = selectedIds.toList()
+                        onNavigateToComparison(ids[0], ids[1])
+                    },
+                    containerColor = CropGuardColors.Primary,
+                    contentColor = Color.White
+                )
+            }
         }
     ) { padding ->
         if (detections.isEmpty()) {
@@ -81,7 +146,23 @@ fun HistoryScreen(
                 contentPadding = PaddingValues(16.dp)
             ) {
                 items(detections) { scan ->
-                    RecentScanRow(scan = scan, onClick = { onNavigateToResult(scan.id) })
+                    val isSelected = selectedIds.contains(scan.id)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(if (isSelected) CropGuardColors.Primary.copy(alpha = 0.1f) else Color.Transparent)
+                    ) {
+                        RecentScanRow(
+                            scan = scan,
+                            onClick = {
+                                if (isSelectionMode) {
+                                    viewModel.toggleSelection(scan.id)
+                                } else {
+                                    onNavigateToResult(scan.id)
+                                }
+                            }
+                        )
+                    }
                     Divider(color = CropGuardColors.Divider, thickness = 0.5.dp)
                 }
             }

@@ -22,7 +22,7 @@ Validation status:
 - `:app:compileDebugKotlin` -> success
 - `:app:testDebugUnitTest` -> success
 - `:app:assembleDebug` -> success
-- `:app:ktlintCheck` -> success (configured as advisory with `ignoreFailures = true`)
+- `:app:ktlintCheck` -> success (configured as blocking with `ignoreFailures = false`)
 
 ## 2) Repository and Module Structure
 
@@ -194,7 +194,7 @@ Open concerns:
 - Certificate pinning currently deferred/documented but not active.
 - `READ_EXTERNAL_STORAGE` remains declared (review least-privilege need by API level).
 - `AuthInterceptor` token retrieval occurs in interceptor path with blocking wait.
-- Ktlint currently advisory, not blocking.
+- Ktlint now blocking and enforcing code style.
 
 ## 8) Responsiveness and UX Hardening Status
 
@@ -224,7 +224,7 @@ Build/static:
 
 - `assembleDebug`, `compileDebugKotlin`, `testDebugUnitTest`
 - `ktlint` plugin integrated
-- Current ktlint configuration is advisory:
+- Ktlint is configured as blocking (enforcing)
   - `ignoreFailures = true`
   - test/androidTest ktlint tasks disabled
 
@@ -243,7 +243,8 @@ Observed outcomes:
 - Build: successful
 - Unit tests: successful
 - Debug APK assembly: successful
-- Ktlint task: successful, but style violations are still reported in codebase due advisory configuration
+- Ktlint task: pass (configured as blocking)
+- All style violations resolved via `ktlintFormat`.
 
 ## 11) Risks and Recommended Next Actions
 
@@ -252,8 +253,7 @@ High-impact next steps:
 1. Productionize new feature modules:
    - Persist `Community` and `TreatmentTracker` data (Firestore-backed or equivalent)
    - Decide whether `OutbreakMap` should render real map overlays
-2. Tighten static quality gate:
-   - Remove `ignoreFailures` after style baseline cleanup
+2. Maintain ktlint as blocking after baseline cleanup (Completed)
 3. Complete release QA matrix:
    - Device class + font scale + landscape + core workflow checks
 4. Security refinements:

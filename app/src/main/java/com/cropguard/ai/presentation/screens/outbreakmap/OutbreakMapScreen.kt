@@ -123,12 +123,19 @@ fun OutbreakMapScreen(
                         
                         GhanaRegionMap(
                             hotspots = state.hotspots,
+                            selectedRegion = state.selectedRegion,
+                            onRegionSelected = viewModel::onRegionSelected,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(300.dp)
                         )
                     }
-                    state.hotspots.forEach { hotspot ->
+                    val filteredHotspots = if (state.selectedRegion == null) {
+                        state.hotspots
+                    } else {
+                        state.hotspots.filter { it.title.contains(state.selectedRegion!!, ignoreCase = true) }
+                    }
+                    filteredHotspots.forEach { hotspot ->
                         CropGuardCard(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = hotspot.title,

@@ -3,7 +3,7 @@ package com.cropguard.ai.presentation
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.cropguard.ai.domain.repository.AuthRepository
+import com.cropguard.ai.domain.usecase.auth.MarkSessionActiveUseCase
 import com.scottyab.rootbeer.RootBeer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -14,7 +14,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    private val authRepository: AuthRepository,
+    private val markSessionActiveUseCase: MarkSessionActiveUseCase,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -27,7 +27,7 @@ class MainViewModel @Inject constructor(
 
     fun onResume() {
         viewModelScope.launch {
-            authRepository.markUserActive()
+            markSessionActiveUseCase()
         }
     }
 

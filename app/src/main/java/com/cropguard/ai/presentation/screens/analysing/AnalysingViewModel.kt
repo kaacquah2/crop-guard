@@ -4,8 +4,8 @@ import android.graphics.BitmapFactory
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cropguard.ai.domain.model.DetectionResult
-import com.cropguard.ai.domain.repository.DetectionRepository
-import com.cropguard.ai.domain.repository.AchievementRepository
+import com.cropguard.ai.domain.usecase.history.GetStatsSummaryUseCase
+import com.cropguard.ai.domain.usecase.achievements.CheckAndUnlockAchievementUseCase
 import com.cropguard.ai.domain.usecase.scan.AnalyzeScanUseCase
 import com.cropguard.ai.core.utils.ModelConfig
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,8 +25,8 @@ sealed class AnalysingState {
 @HiltViewModel
 class AnalysingViewModel @Inject constructor(
     private val analyzeScanUseCase: AnalyzeScanUseCase,
-    private val repository: DetectionRepository,
-    private val achievementRepository: AchievementRepository
+    private val getStatsSummaryUseCase: GetStatsSummaryUseCase,
+    private val checkAndUnlockAchievementUseCase: CheckAndUnlockAchievementUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<AnalysingState>(AnalysingState.Idle)
@@ -44,8 +44,8 @@ class AnalysingViewModel @Inject constructor(
                 val result = analyzeScanUseCase(bitmap, imagePath)
                 
                 // Achievement check (logic preserved for now)
-                val (total, healthy, crops) = repository.getStatsSummary()
-                achievementRepository.checkAndUnlock(total, healthy, total - healthy, crops)
+                val (total, healthy, crops) = getStatsSummaryUseCase()
+                checkAndUnlockAchievementUseCase(total, healthy, total - healthy, crops)
 
                 _state.value = AnalysingState.Success(
                     result.id, 

@@ -1,6 +1,14 @@
 {
-  "model_version": "1.0.0",
-  "expected_sha256": "adeb3a898d41504ca8234e6d73112bd4d7844bda2291ab341cc4c1145479837d",
+  "version": "2.0.0",
+  "num_classes": 54,
+  "checksum_sha256": "27e27662f7cfddfe7609d5a61a894fdf6ff5f1d6f466dc6a0bf813acd04f87e0",
   "input_normalization": "[-1, 1]",
-  "last_updated": "2026-05-07"
+  "input_size": 224,
+  "architecture": "MobileNetV2",
+  "crops_supported": [
+    "Apple", "Blueberry", "Cherry", "Corn", "Grape",
+    "Orange", "Peach", "Pepper", "Potato", "Raspberry",
+    "Soybean", "Squash", "Strawberry", "Tomato",
+    "Cassava", "Rice", "Banana"
+  ]
 }

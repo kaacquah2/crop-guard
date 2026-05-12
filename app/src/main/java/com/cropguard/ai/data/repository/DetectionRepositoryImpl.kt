@@ -23,10 +23,14 @@ class DetectionRepositoryImpl @Inject constructor(
             cropType = result.cropType,
             cause = result.cause,
             treatments = result.treatments.joinToString("||"),
-            timestamp = result.timestamp
+            timestamp = result.timestamp,
+            fieldId = result.fieldId
         )
         return dao.insert(entity)
     }
+
+    override fun getByField(fieldId: String): Flow<List<DetectionResult>> =
+        dao.getByField(fieldId).map { list -> list.map { it.toDomain() } }
 
     override fun getAll(userId: String, fallbackId: String): Flow<List<DetectionResult>> =
         dao.getAllDetections(userId, fallbackId).map { list -> list.map { it.toDomain() } }
@@ -68,6 +72,7 @@ class DetectionRepositoryImpl @Inject constructor(
         cause = cause,
         treatments = if (treatments.isBlank()) emptyList()
                      else treatments.split("||"),
-        timestamp = timestamp
+        timestamp = timestamp,
+        fieldId = fieldId
     )
 }

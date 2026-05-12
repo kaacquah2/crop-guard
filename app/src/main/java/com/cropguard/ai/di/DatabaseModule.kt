@@ -116,12 +116,44 @@ private val MIGRATION_6_7 = object : Migration(6, 7) {
 
 private val MIGRATION_7_8 = object : Migration(7, 8) {
     override fun migrate(db: SupportSQLiteDatabase) {
-        // Add isSynced if not present (defensive check)
-        try {
-            db.execSQL("ALTER TABLE scans ADD COLUMN isSynced INTEGER NOT NULL DEFAULT 0")
-        } catch (e: Exception) {
-            // Column might already exist if dev-testing
-        }
+        db.execSQL("ALTER TABLE scans ADD COLUMN isSynced INTEGER NOT NULL DEFAULT 0")
+    }
+}
+
+private val MIGRATION_8_9 = object : Migration(8, 9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS feedback_corrections (
+                id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                detectionId INTEGER NOT NULL,
+                imagePath TEXT NOT NULL,
+                originalLabel TEXT NOT NULL,
+                correctedLabel TEXT NOT NULL,
+                userId TEXT NOT NULL,
+                timestamp INTEGER NOT NULL,
+                isUploaded INTEGER NOT NULL DEFAULT 0
+            )
+            """.trimIndent()
+        )
+    }
+}
+
+private val MIGRATION_9_10 = object : Migration(9, 10) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS fields (
+                id TEXT NOT NULL PRIMARY KEY,
+                name TEXT NOT NULL,
+                cropType TEXT NOT NULL,
+                sizeHectares REAL NOT NULL,
+                plantingDate INTEGER,
+                userId TEXT NOT NULL
+            )
+            """.trimIndent()
+        )
+        db.execSQL("ALTER TABLE detections ADD COLUMN fieldId TEXT")
     }
 }
 
@@ -141,8 +173,9 @@ object DatabaseModule {
                 MIGRATION_5_6,
                 MIGRATION_6_7,
                 MIGRATION_7_8,
+                MIGRATION_8_9,
+                MIGRATION_9_10
             )
-            .fallbackToDestructiveMigration()
             .build()
 
     @Provides
@@ -169,4 +202,12 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideAchievementDao(db: CropGuardDatabase): AchievementDao = db.achievementDao()
+
+    @Provides
+    @Singleton
+    fun provideFeedbackDao(db: CropGuardDatabase): com.cropguard.ai.data.local.dao.FeedbackDao = db.feedbackDao()
+
+    @Provides
+    @Singleton
+    fun provideFieldDao(db: CropGuardDatabase): com.cropguard.ai.data.local.dao.FieldDao = db.fieldDao()
 }

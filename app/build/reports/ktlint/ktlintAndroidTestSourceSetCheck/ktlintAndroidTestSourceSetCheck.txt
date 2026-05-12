@@ -1,0 +1,56 @@
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m27[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m46[90m:61:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m46[90m:61:[0m Newline expected before expression body [90m(standard:function-signature)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m49[90m:1:[0m Trailing space(s) [90m(standard:no-trailing-spaces)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m51[90m:22:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m56[90m:1:[0m Trailing space(s) [90m(standard:no-trailing-spaces)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m59[90m:1:[0m Trailing space(s) [90m(standard:no-trailing-spaces)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m64[90m:1:[0m Trailing space(s) [90m(standard:no-trailing-spaces)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m70[90m:38:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mAuthMigrationTest.kt[90m:[0m72[90m:1:[0m Trailing space(s) [90m(standard:no-trailing-spaces)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m19[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m25[90m:20:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m27[90m:42:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m38[90m:30:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m38[90m:30:[0m Newline expected before expression body [90m(standard:function-signature)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m39[90m:22:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m49[90m:32:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m60[90m:72:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m60[90m:72:[0m Newline expected before expression body [90m(standard:function-signature)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m71[90m:57:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m71[90m:57:[0m Newline expected before expression body [90m(standard:function-signature)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m80[90m:32:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\data\local\dao\[0mScanDaoTest.kt[90m:[0m80[90m:32:[0m Newline expected before expression body [90m(standard:function-signature)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\navigation\[0mNavigationTest.kt[90m:[0m17[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\components\[0mOfflineBannerComposeTest.kt[90m:[0m14[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m3[90m:1:[0m Imports must be ordered in lexicographic order without any empty lines in-between with "java", "javax", "kotlin" and aliases in the end [90m(standard:import-ordering)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m6[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m23[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m32[90m:29:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m35[90m:50:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m39[90m:43:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m52[90m:29:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m55[90m:50:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m59[90m:43:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m66[90m:1:[0m Trailing space(s) [90m(standard:no-trailing-spaces)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m67[90m:5:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m73[90m:29:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m76[90m:50:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\presentation\screens\home\[0mHomeScreenScreenshotTest.kt[90m:[0m80[90m:43:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mScanPipelineIntegrationTest.kt[90m:[0m3[90m:1:[0m Imports must be ordered in lexicographic order without any empty lines in-between with "java", "javax", "kotlin" and aliases in the end [90m(standard:import-ordering)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mScanPipelineIntegrationTest.kt[90m:[0m27[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mScanPipelineIntegrationTest.kt[90m:[0m43[90m:63:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mScanPipelineIntegrationTest.kt[90m:[0m43[90m:63:[0m Newline expected before expression body [90m(standard:function-signature)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mScanPipelineIntegrationTest.kt[90m:[0m45[90m:22:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mScanPipelineIntegrationTest.kt[90m:[0m56[90m:1:[0m Trailing space(s) [90m(standard:no-trailing-spaces)[0m
+[90mC:\Users\OSCARPACK\Projects\crop-guard\app\src\androidTest\java\com\cropguard\ai\[0mScanPipelineIntegrationTest.kt[90m:[0m63[90m:1:[0m Trailing space(s) [90m(standard:no-trailing-spaces)[0m
+
+Summary error count (descending) by rule:
+  standard:multiline-expression-wrapping: 13
+  standard:trailing-comma-on-call-site: 9
+  standard:no-trailing-spaces: 8
+  standard:function-signature: 6
+  standard:no-empty-first-line-in-class-body: 6
+  standard:import-ordering: 2
+  standard:blank-line-before-declaration: 1
+  standard:no-unused-imports: 1

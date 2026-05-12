@@ -4,13 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cropguard.ai.domain.model.User
 import com.cropguard.ai.domain.model.UserStats
-import com.cropguard.ai.domain.repository.SettingsRepository
-import com.cropguard.ai.domain.usecase.auth.LogoutUseCase
-import com.cropguard.ai.domain.usecase.connectivity.ObserveNetworkConnectivityUseCase
-import com.cropguard.ai.domain.usecase.settings.UpdateNotificationSettingsUseCase
-import com.cropguard.ai.domain.usecase.settings.ObserveSettingsUseCase
-import com.cropguard.ai.domain.usecase.user.GetUserProfileUseCase
-import com.cropguard.ai.domain.usecase.user.GetUserStatsUseCase
+import com.cropguard.ai.domain.usecase.settings.ObserveOfflineModeUseCase
+import com.cropguard.ai.domain.usecase.settings.ObserveHighQualityScansUseCase
+import com.cropguard.ai.domain.usecase.settings.SetOfflineModeUseCase
+import com.cropguard.ai.domain.usecase.settings.SetHighQualityScansUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -33,7 +30,10 @@ class ProfileViewModel @Inject constructor(
     private val getUserProfileUseCase: GetUserProfileUseCase,
     private val getUserStatsUseCase: GetUserStatsUseCase,
     private val observeSettingsUseCase: ObserveSettingsUseCase,
-    private val settingsRepository: SettingsRepository, // still needed for updates for now
+    private val observeOfflineModeUseCase: ObserveOfflineModeUseCase,
+    private val observeHighQualityScansUseCase: ObserveHighQualityScansUseCase,
+    private val setOfflineModeUseCase: SetOfflineModeUseCase,
+    private val setHighQualityScansUseCase: SetHighQualityScansUseCase,
     private val updateNotificationSettingsUseCase: UpdateNotificationSettingsUseCase,
     private val logoutUseCase: LogoutUseCase,
     private val observeNetworkConnectivityUseCase: ObserveNetworkConnectivityUseCase
@@ -57,19 +57,19 @@ class ProfileViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            settingsRepository.observeOfflineMode().collect { enabled ->
+            observeOfflineModeUseCase().collect { enabled ->
                 _uiState.update { it.copy(offlineMode = enabled) }
             }
         }
         viewModelScope.launch {
-            settingsRepository.observeHighQualityScans().collect { enabled ->
+            observeHighQualityScansUseCase().collect { enabled ->
                 _uiState.update { it.copy(highQualityScans = enabled) }
             }
         }
         viewModelScope.launch {
             combine(
                 observeNetworkConnectivityUseCase(),
-                settingsRepository.observeOfflineMode()
+                observeOfflineModeUseCase()
             ) { isOnline, offlinePref ->
                 !isOnline || offlinePref
             }.collect { offline ->
@@ -87,14 +87,14 @@ class ProfileViewModel @Inject constructor(
 
     fun onOfflineModeToggled(enabled: Boolean) {
         viewModelScope.launch {
-            settingsRepository.setOfflineMode(enabled)
+            setOfflineModeUseCase(enabled)
             _uiState.update { it.copy(offlineMode = enabled) }
         }
     }
 
     fun onHighQualityToggled(enabled: Boolean) {
         viewModelScope.launch {
-            settingsRepository.setHighQualityScans(enabled)
+            setHighQualityScansUseCase(enabled)
             _uiState.update { it.copy(highQualityScans = enabled) }
         }
     }

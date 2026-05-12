@@ -480,6 +480,230 @@ object DiseaseDatabase {
                 "Remove suckers regularly and stake plants to keep fruit off the ground",
                 "Scout the underside of leaves weekly for early blight, mold, or mites"
             )
+        ),
+        "Cassava_Bacterial_Blight" to DiseaseInfo(
+            displayName = "Cassava Bacterial Blight",
+            cropType = "Cassava",
+            cause = "Caused by Xanthomonas axonopodis pv. manihotis bacteria",
+            isHealthy = false,
+            treatments = listOf(
+                "Remove and destroy all infected stems and leaves immediately",
+                "Apply copper-based bactericide (copper oxychloride) every 14 days",
+                "Avoid working in the field when plants are wet to prevent spread",
+                "Disinfect farming tools with bleach solution between plants",
+                "Use certified disease-free cassava cuttings for replanting",
+                "Consult an agronomist if more than 20% of plants are affected"
+            )
+        ),
+        "Cassava_Brown_Streak_Disease" to DiseaseInfo(
+            displayName = "Cassava Brown Streak Disease",
+            cropType = "Cassava",
+            cause = "Caused by Cassava brown streak virus transmitted by whiteflies",
+            isHealthy = false,
+            treatments = listOf(
+                "Remove and burn all infected plants — no cure exists for infected plants",
+                "Control whitefly population with neem-based insecticide spray",
+                "Plant resistant varieties such as Kibaha and Kizimbani",
+                "Use virus-free planting material from certified sources only",
+                "Avoid replanting cassava immediately in the same field",
+                "Monitor neighbouring farms — this disease spreads quickly"
+            )
+        ),
+        "Cassava_Green_Mottle" to DiseaseInfo(
+            displayName = "Cassava Green Mottle",
+            cropType = "Cassava",
+            cause = "Caused by Cassava green mottle virus spread by mealybugs",
+            isHealthy = false,
+            treatments = listOf(
+                "Remove heavily infected leaves and dispose away from the farm",
+                "Apply insecticide to control mealybug population",
+                "Introduce natural predators such as ladybirds where possible",
+                "Avoid moving planting material from infected to healthy farms",
+                "Plant tolerant cassava varieties recommended for your region"
+            )
+        ),
+        "Cassava_Mosaic_Disease" to DiseaseInfo(
+            displayName = "Cassava Mosaic Disease",
+            cropType = "Cassava",
+            cause = "Caused by African Cassava Mosaic Virus transmitted by whiteflies",
+            isHealthy = false,
+            treatments = listOf(
+                "Remove and burn all severely infected plants immediately",
+                "Spray neem oil or insecticidal soap to reduce whitefly numbers",
+                "Plant resistant varieties: TME 419, IFAD, or Oko-iyawo",
+                "Never use cuttings from mosaic-infected plants for replanting",
+                "Keep the farm free of weeds that provide shelter for whiteflies",
+                "Inspect new planting material carefully before introducing to farm"
+            )
+        ),
+        "Cassava_Healthy" to DiseaseInfo(
+            displayName = "Healthy Cassava",
+            cropType = "Cassava",
+            cause = "",
+            isHealthy = true,
+            treatments = listOf(
+                "Water adequately — cassava needs 1000–1500mm of rainfall annually",
+                "Apply NPK fertilizer at planting and again 8 weeks after",
+                "Weed regularly for the first 3 months to reduce competition",
+                "Inspect leaves weekly for early signs of mosaic or blight",
+                "Harvest between 8–24 months depending on your variety",
+                "Store harvested cassava in a cool dry place within 2 days of harvest"
+            )
+        ),
+        "Rice_Blast" to DiseaseInfo(
+            displayName = "Rice Blast",
+            cropType = "Rice",
+            cause = "Caused by Magnaporthe oryzae fungus — most destructive rice disease globally",
+            isHealthy = false,
+            treatments = listOf(
+                "Apply tricyclazole or isoprothiolane fungicide at first sign of lesions",
+                "Avoid excessive nitrogen fertilizer which promotes blast susceptibility",
+                "Drain fields periodically to reduce humidity at leaf level",
+                "Remove and burn infected plant debris after harvest",
+                "Plant blast-resistant varieties recommended for your region",
+                "Do not plant in low-lying areas with poor air circulation"
+            )
+        ),
+        "Rice_Brown_Spot" to DiseaseInfo(
+            displayName = "Rice Brown Spot",
+            cropType = "Rice",
+            cause = "Caused by Helminthosporium oryzae fungus, worsened by nutrient deficiency",
+            isHealthy = false,
+            treatments = listOf(
+                "Apply mancozeb or iprodione fungicide to affected plants",
+                "Correct potassium deficiency with potash fertilizer application",
+                "Ensure adequate soil nutrition — brown spot thrives in poor soils",
+                "Use hot water seed treatment (53°C for 10–12 minutes) before planting",
+                "Remove infected plant debris from the field after harvest",
+                "Avoid water stress — maintain consistent soil moisture"
+            )
+        ),
+        "Rice_Leaf_Blight" to DiseaseInfo(
+            displayName = "Rice Bacterial Leaf Blight",
+            cropType = "Rice",
+            cause = "Caused by Xanthomonas oryzae pv. oryzae bacteria",
+            isHealthy = false,
+            treatments = listOf(
+                "Drain the field immediately to reduce bacteria spread through water",
+                "Apply copper-based bactericide to slow progression",
+                "Avoid flood irrigation which spreads the bacteria between plants",
+                "Remove and destroy infected plant material",
+                "Plant resistant varieties for your next crop cycle",
+                "Reduce nitrogen fertilizer — excess nitrogen worsens blight severity"
+            )
+        ),
+        "Rice_Healthy" to DiseaseInfo(
+            displayName = "Healthy Rice",
+            cropType = "Rice",
+            cause = "",
+            isHealthy = true,
+            treatments = listOf(
+                "Maintain 2–5cm standing water during tillering and heading stages",
+                "Apply nitrogen fertilizer in split doses — not all at once",
+                "Keep field bunds intact to control water levels",
+                "Inspect plants weekly especially during humid weather",
+                "Harvest when 80–85% of grains are golden yellow",
+                "Dry harvested rice to below 14% moisture before storage"
+            )
+        ),
+        "Banana_Black_Sigatoka" to DiseaseInfo(
+            displayName = "Black Sigatoka Leaf Spot",
+            cropType = "Banana",
+            cause = "Caused by Mycosphaerella fijiensis fungus — most serious banana disease",
+            isHealthy = false,
+            treatments = listOf(
+                "Remove and destroy all severely infected leaves immediately",
+                "Apply systemic fungicide (propiconazole or trifloxystrobin) every 3 weeks",
+                "Ensure good drainage — wet conditions accelerate disease spread",
+                "Remove dead leaves from the base of the plant regularly",
+                "Space plants adequately to improve air circulation",
+                "Avoid overhead irrigation which keeps leaves wet for long periods"
+            )
+        ),
+        "Banana_Fusarium_Wilt" to DiseaseInfo(
+            displayName = "Banana Fusarium Wilt (Panama Disease)",
+            cropType = "Banana",
+            cause = "Caused by Fusarium oxysporum f.sp. cubense soil fungus — no chemical cure",
+            isHealthy = false,
+            treatments = listOf(
+                "Remove and destroy infected plants including the corm — do not compost",
+                "Do not replant susceptible varieties in the same soil for at least 20 years",
+                "Disinfect all tools with 10% bleach solution before moving to new areas",
+                "Plant resistant varieties such as FHIA-01 or Cavendish alternatives",
+                "Improve soil drainage — waterlogged soils accelerate disease spread",
+                "Report outbreak to your local agricultural extension officer immediately"
+            )
+        ),
+        "Banana_Healthy" to DiseaseInfo(
+            displayName = "Healthy Banana",
+            cropType = "Banana",
+            cause = "",
+            isHealthy = true,
+            treatments = listOf(
+                "Remove oldest outer leaves regularly to improve air circulation",
+                "Apply mulch around the base to retain moisture and suppress weeds",
+                "Fertilize every 2 months with a balanced NPK plus magnesium",
+                "Ensure consistent watering — bananas need 25–50mm of water per week",
+                "Remove all but one or two suckers to focus plant energy",
+                "Harvest when fingers are plump and angular edges have rounded off"
+            )
+        ),
+        "Banana_Insect_Pest" to DiseaseInfo(
+            displayName = "Banana Insect Pest Damage",
+            cropType = "Banana",
+            cause = "Damage from banana weevils, thrips, or nematodes attacking roots and pseudostem",
+            isHealthy = false,
+            treatments = listOf(
+                "Inspect the base of the pseudostem for weevil entry holes",
+                "Apply carbofuran granules around the base for weevil control",
+                "Use pheromone traps to monitor and reduce weevil populations",
+                "Remove and destroy heavily infested plants",
+                "Treat planting material with hot water (55°C for 20 minutes) before planting",
+                "Keep the area around plants clean and free of decaying material"
+            )
+        ),
+        "Banana_Moko_Disease" to DiseaseInfo(
+            displayName = "Banana Moko Disease",
+            cropType = "Banana",
+            cause = "Caused by Ralstonia solanacearum bacteria — spreads through tools and insects",
+            isHealthy = false,
+            treatments = listOf(
+                "Remove and destroy all infected plants including underground corms",
+                "Disinfect all cutting tools between plants with bleach or fire",
+                "Bag flower buds to prevent insect transmission between plants",
+                "Do not replant banana in infected soil for at least 6 months",
+                "Avoid moving soil, tools, or plant material from infected areas",
+                "Report the outbreak to your agricultural extension officer"
+            )
+        ),
+        "Banana_Yellow_Sigatoka" to DiseaseInfo(
+            displayName = "Yellow Sigatoka Leaf Spot",
+            cropType = "Banana",
+            cause = "Caused by Mycosphaerella musicola fungus — less severe than Black Sigatoka",
+            isHealthy = false,
+            treatments = listOf(
+                "Remove infected leaves showing yellow streaks and spots",
+                "Apply mancozeb or chlorothalonil fungicide every 3–4 weeks",
+                "Improve drainage and air circulation around plants",
+                "Avoid wetting leaves during irrigation",
+                "Apply potassium fertilizer to improve plant resistance",
+                "Monitor regularly — early treatment prevents severe yield loss"
+            )
+        ),
+        "Groundnut_Early_Leaf_Spot" to DiseaseInfo(
+            displayName = "Groundnut Early Leaf Spot",
+            cropType = "Groundnut",
+            cause = "Caused by Cercospora arachidicola fungus — most common groundnut disease in Ghana",
+            isHealthy = false,
+            treatments = listOf(
+                "Apply chlorothalonil or mancozeb fungicide at first sign of spots",
+                "Repeat fungicide application every 14 days during wet season",
+                "Remove and destroy heavily infected leaves to reduce spore load",
+                "Avoid overhead irrigation which keeps foliage wet",
+                "Ensure adequate spacing between plants for air circulation",
+                "Rotate crops — do not plant groundnut in the same field consecutively",
+                "Plant resistant varieties recommended by Ghana's CSIR-PGRRI"
+            )
         )
     )
 
@@ -507,4 +731,6 @@ object DiseaseDatabase {
         label.endsWith("healthy", ignoreCase = true)
 
     fun getAllDiseases(): List<DiseaseInfo> = data.values.toList()
+
+    fun getAllLabels(): List<String> = data.keys.toList().sorted()
 }

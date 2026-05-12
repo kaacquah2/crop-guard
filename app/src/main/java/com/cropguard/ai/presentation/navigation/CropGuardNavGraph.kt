@@ -98,7 +98,9 @@ fun CropGuardNavGraph(
                     onNavigateToGallery = { navController.navigate(NavRoute.Scanner.route) },
                     onNavigateToHistory = { navController.navigate(NavRoute.History.route) },
                     onNavigateToAchievements = { navController.navigate(NavRoute.Achievements.route) },
-                    onNavigateToResult = { id -> navController.navigate(NavRoute.Result.createRoute(id)) }
+                    onNavigateToResult = { id -> navController.navigate(NavRoute.Result.createRoute(id)) },
+                    onNavigateToCommunity = { navController.navigate(NavRoute.Community.route) },
+                    onNavigateToMap = { navController.navigate(NavRoute.OutbreakMap.route) }
                 )
             }
 
@@ -164,6 +166,36 @@ fun CropGuardNavGraph(
                     onBack = { navController.popBackStack() },
                     onTryAgain = { navController.navigate(NavRoute.Scanner.route) },
                     onOpenGallery = { navController.navigate(NavRoute.Scanner.route) }
+                )
+            }
+
+            composable(
+                route = NavRoute.BatchAnalysing.route,
+                arguments = listOf(navArgument("imagePaths") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val pathsStr = backStackEntry.arguments?.getString("imagePaths") ?: ""
+                val paths = pathsStr.split("|")
+                com.cropguard.ai.presentation.screens.analysing.BatchAnalysingScreen(
+                    imagePaths = paths,
+                    onNavigateToResult = { ids ->
+                        navController.navigate(NavRoute.BatchResult.createRoute(ids)) {
+                            popUpTo(NavRoute.Scanner.route) { inclusive = true }
+                        }
+                    },
+                    onNavigateError = { navController.popBackStack() }
+                )
+            }
+
+            composable(
+                route = NavRoute.BatchResult.route,
+                arguments = listOf(navArgument("detectionIds") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val idsStr = backStackEntry.arguments?.getString("detectionIds") ?: ""
+                val ids = idsStr.split(",").mapNotNull { it.toIntOrNull() }
+                com.cropguard.ai.presentation.screens.result.BatchResultScreen(
+                    detectionIds = ids,
+                    onBack = { navController.popBackStack() },
+                    onScanAgain = { navController.navigate(NavRoute.Scanner.route) }
                 )
             }
 

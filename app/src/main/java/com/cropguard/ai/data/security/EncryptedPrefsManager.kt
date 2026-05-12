@@ -34,6 +34,16 @@ class EncryptedPrefsManager(
             .apply()
     }
 
+    fun saveCredentials(email: String, password: String) {
+        sharedPreferences.edit()
+            .putString(KEY_EMAIL, email)
+            .putString(KEY_PASSWORD, password)
+            .apply()
+    }
+
+    fun getEmail(): String? = sharedPreferences.getString(KEY_EMAIL, null)
+    fun getPassword(): String? = sharedPreferences.getString(KEY_PASSWORD, null)
+
     /**
      * Reads the stored access token.
      */
@@ -51,6 +61,8 @@ class EncryptedPrefsManager(
         sharedPreferences.edit()
             .remove(KEY_ACCESS_TOKEN)
             .remove(KEY_REFRESH_TOKEN)
+            .remove(KEY_EMAIL)
+            .remove(KEY_PASSWORD)
             .apply()
     }
 
@@ -58,6 +70,8 @@ class EncryptedPrefsManager(
         private const val PREFS_NAME = "secure_prefs"
         private const val KEY_ACCESS_TOKEN = "access_token"
         private const val KEY_REFRESH_TOKEN = "refresh_token"
+        private const val KEY_EMAIL = "user_email"
+        private const val KEY_PASSWORD = "user_password"
     }
 }
 

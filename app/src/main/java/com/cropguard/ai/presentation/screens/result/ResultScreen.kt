@@ -12,11 +12,10 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +44,7 @@ fun ResultScreen(
     onScanAgain: () -> Unit,
     viewModel: ResultViewModel = hiltViewModel()
 ) {
+    var showFeedbackDialog by remember { mutableStateOf(false) }
     val uiState by viewModel.uiState.collectAsState()
     val shouldShowReviewPrompt by viewModel.shouldShowReviewPrompt.collectAsState()
     val context = LocalContext.current
@@ -124,13 +124,18 @@ fun ResultScreen(
             is UiState.Success -> {
                 val isRequestingExpert by viewModel.isRequestingExpert.collectAsState()
                 val expertRequestSent by viewModel.expertRequestSent.collectAsState()
+                val feedbackSent by viewModel.feedbackSent.collectAsState()
+                // Fix #3: pass ViewModel callbacks as lambdas — ResultContent receives no ViewModel reference
                 ResultContent(
-                    state.data, 
-                    padding, 
-                    onScanAgain,
-                    isRequestingExpert,
-                    expertRequestSent,
-                    onAskExpert = { viewModel.requestExpertHelp("Please review this scan.") }
+                    result = state.data,
+                    padding = padding,
+                    onScanAgain = onScanAgain,
+                    isRequestingExpert = isRequestingExpert,
+                    expertRequestSent = expertRequestSent,
+                    feedbackSent = feedbackSent,
+                    onAskExpert = { viewModel.requestExpertHelp("Please review this scan.") },
+                    onSpeakResult = { viewModel.speakResult(state.data) },
+                    onSubmitFeedback = { correctedLabel -> viewModel.submitFeedback(state.data, correctedLabel) }
                 )
             }
             else -> {}
@@ -145,7 +150,11 @@ fun ResultContent(
     onScanAgain: () -> Unit,
     isRequestingExpert: Boolean = false,
     expertRequestSent: Boolean = false,
-    onAskExpert: () -> Unit = {}
+    feedbackSent: Boolean = false,
+    onAskExpert: () -> Unit = {},
+    // Fix #3: ViewModel callbacks are now plain lambdas — composable has no ViewModel reference
+    onSpeakResult: () -> Unit = {},
+    onSubmitFeedback: (String) -> Unit = {}
 ) {
     val color = if (result.isHealthy) CropGuardColors.Healthy else CropGuardColors.DiseaseRed
     val bgColor = if (result.isHealthy) CropGuardColors.HealthyBg else CropGuardColors.DiseaseBg
@@ -172,13 +181,25 @@ fun ResultContent(
                     verticalAlignment = Alignment.Top
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = result.displayName,
-                            style = MaterialTheme.typography.titleLarge.copy(
-                                fontWeight = FontWeight.Bold, 
-                                color = if(result.isHealthy) CropGuardColors.Healthy else CropGuardColors.DiseaseRed
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = result.displayName,
+                                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                                color = CropGuardColors.OnBackground
                             )
-                        )
+                            Spacer(Modifier.width(8.dp))
+                            // Fix #3: call the lambda, not viewModel directly
+                            IconButton(
+                                onClick = onSpeakResult,
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.VolumeUp,
+                                    contentDescription = "Speak results",
+                                    tint = CropGuardColors.Primary
+                                )
+                            }
+                        }
                         if (!result.isHealthy) {
                             Text(
                                 text = result.cause,
@@ -187,7 +208,13 @@ fun ResultContent(
                             )
                         }
                     }
-                    StatusBadge(status = if (result.isHealthy) BadgeStatus.HEALTHY else BadgeStatus.DISEASED)
+                    Column(horizontalAlignment = Alignment.End) {
+                        StatusBadge(status = if (result.isHealthy) BadgeStatus.HEALTHY else BadgeStatus.DISEASED)
+                        if (!result.isHealthy) {
+                            Spacer(Modifier.height(4.dp))
+                            SeverityBadge(severity = result.severity)
+                        }
+                    }
                 }
                 Spacer(Modifier.height(12.dp))
                 ConfidenceBar(confidence = result.confidence, color = color)
@@ -281,8 +308,78 @@ fun ResultContent(
                 text = stringResource(R.string.result_scan_another),
                 onClick = onScanAgain
             )
+            
             Spacer(Modifier.height(16.dp))
+            // feedbackSent is now a plain parameter — no viewModel reference inside this composable
+            if (!feedbackSent) {
+                TextButton(
+                    onClick = { showFeedbackDialog = true },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Was this wrong? Help us improve", color = CropGuardColors.Primary)
+                }
+            } else {
+                Text(
+                    "Thank you for your feedback!",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = CropGuardColors.Healthy,
+                    modifier = Modifier.padding(16.dp),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+            }
+
+            Spacer(Modifier.height(32.dp))
         }
+    }
+
+    if (showFeedbackDialog) {
+        AlertDialog(
+            onDismissRequest = { showFeedbackDialog = false },
+            title = { Text("What was the correct result?", fontWeight = FontWeight.Bold) },
+            text = {
+                val labels = remember { com.cropguard.ai.ml.DiseaseDatabase.getAllLabels() }
+                var searchQuery by remember { mutableStateOf("") }
+                val filteredLabels = labels.filter { it.contains(searchQuery, ignoreCase = true) }
+
+                Column {
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        label = { Text("Search disease...") },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    androidx.compose.foundation.lazy.LazyColumn(
+                        modifier = Modifier.height(300.dp)
+                    ) {
+                        items(filteredLabels.size) { index ->
+                            val label = filteredLabels[index]
+                            val info = com.cropguard.ai.ml.DiseaseDatabase.getInfo(label)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    // Fix #3: call the lambda, not viewModel directly
+                                    .clickable {
+                                        onSubmitFeedback(label)
+                                        showFeedbackDialog = false
+                                    }
+                                    .padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(info.displayName, style = MaterialTheme.typography.bodyLarge)
+                            }
+                            Divider(thickness = 0.5.dp, color = CropGuardColors.Divider)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showFeedbackDialog = false }) {
+                    Text("Cancel")
+                }
+            }
+        )
     }
 }
 

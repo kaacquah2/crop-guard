@@ -28,5 +28,21 @@ class InputSanitizer {
         )
         return withoutScripts.replace(Regex("<.*?>"), "")
     }
+
+    companion object {
+        const val COMMUNITY_POST_MAX = 500
+
+        /**
+         * Sanitizes and truncates text to a maximum length.
+         */
+        fun plainText(input: String, maxLength: Int): String {
+            val sanitized = input.replace(Regex("<.*?>"), "").trim()
+            return if (sanitized.length > maxLength) {
+                sanitized.substring(0, maxLength)
+            } else {
+                sanitized
+            }
+        }
+    }
 }
 

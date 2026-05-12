@@ -34,6 +34,9 @@ import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material.icons.filled.FlashOff
 import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.LayersClear
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Search
@@ -93,16 +96,33 @@ fun ScannerScreen(
         }
     )
 
+    val isBatchMode by viewModel.isBatchMode.collectAsStateWithLifecycle()
+    val capturedImages by viewModel.capturedImages.collectAsStateWithLifecycle()
+
     if (cameraPermissionState.status.isGranted) {
         ScannerContent(
             onBack = onNavigateBack,
-            onCapture = onImageCaptured,
+            onCapture = { path ->
+                if (isBatchMode) {
+                    viewModel.addCapturedImage(path)
+                } else {
+                    onImageCaptured(path)
+                }
+            },
             onOpenGallery = {
                 galleryLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             },
             onFrameAnalyzed = { bitmap -> viewModel.onFrameAnalyzed(bitmap) },
             liveInference = viewModel.liveInference.collectAsStateWithLifecycle().value,
-            qualityState = viewModel.qualityState.collectAsStateWithLifecycle().value
+            qualityState = viewModel.qualityState.collectAsStateWithLifecycle().value,
+            isBatchMode = isBatchMode,
+            capturedCount = capturedImages.size,
+            onToggleBatchMode = { viewModel.toggleBatchMode() },
+            onProceedBatch = {
+                navController.navigate(NavRoute.BatchAnalysing.createRoute(capturedImages)) {
+                    popUpTo(NavRoute.Scanner.route) { inclusive = true }
+                }
+            }
         )
     } else {
         PermissionRationale(
@@ -120,7 +140,11 @@ fun ScannerContent(
     onOpenGallery: () -> Unit,
     onFrameAnalyzed: (Bitmap) -> Unit,
     liveInference: LiveInference?,
-    qualityState: ScanPreviewQuality?
+    qualityState: ScanPreviewQuality?,
+    isBatchMode: Boolean = false,
+    capturedCount: Int = 0,
+    onToggleBatchMode: () -> Unit = {},
+    onProceedBatch: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -234,9 +258,16 @@ fun ScannerContent(
                     }
                 },
                 actions = {
+                    IconButton(onClick = onToggleBatchMode) {
+                        Icon(
+                            imageVector = if (isBatchMode) Icons.Default.Layers else Icons.Default.LayersClear,
+                            contentDescription = "Toggle Batch Mode",
+                            tint = if (isBatchMode) CropGuardColors.Primary else Color.White
+                        )
+                    }
                     IconButton(onClick = { torchEnabled = !torchEnabled }) {
                         Icon(
-                            imageVector = if (torchEnabled) androidx.compose.material.icons.filled.FlashOn else androidx.compose.material.icons.filled.FlashOff,
+                            imageVector = if (torchEnabled) Icons.Default.FlashOn else Icons.Default.FlashOff,
                             contentDescription = "Toggle Flash",
                             tint = if (torchEnabled) CropGuardColors.Primary else Color.White
                         )
@@ -276,27 +307,50 @@ fun ScannerContent(
                     }
 
                     // Shutter button
-                    Box(
-                        modifier = Modifier
-                            .size(72.dp)
-                            .clip(CircleShape)
-                            .background(Color.White)
-                            .clickable {
-                                haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                                takePhoto(context, imageCapture, ContextCompat.getMainExecutor(context), onCapture)
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
                             modifier = Modifier
-                                .size(60.dp)
+                                .size(72.dp)
                                 .clip(CircleShape)
-                                .border(2.dp, CropGuardColors.Primary, CircleShape)
-                        )
+                                .background(Color.White)
+                                .clickable {
+                                    haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                    takePhoto(context, imageCapture, ContextCompat.getMainExecutor(context), onCapture)
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(60.dp)
+                                    .clip(CircleShape)
+                                    .border(2.dp, CropGuardColors.Primary, CircleShape)
+                            )
+                        }
+                        if (isBatchMode) {
+                            Text(
+                                text = "$capturedCount / 5 captured",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
+                                modifier = Modifier.padding(top = 4.dp)
+                            )
+                        }
                     }
 
-                    // Placeholder to balance the row
-                    Spacer(Modifier.size(48.dp))
+                    if (isBatchMode && capturedCount >= 3) {
+                        IconButton(
+                            onClick = onProceedBatch,
+                            modifier = Modifier.size(48.dp).background(CropGuardColors.Primary, CircleShape)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Check, 
+                                contentDescription = "Proceed", 
+                                tint = Color.White
+                            )
+                        }
+                    } else {
+                        // Placeholder to balance the row
+                        Spacer(Modifier.size(48.dp))
+                    }
                 }
             }
         }

@@ -24,7 +24,6 @@ import javax.inject.Inject
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 class ScanPipelineIntegrationTest {
-
     @get:Rule
     var hiltRule = HiltAndroidRule(this)
 
@@ -40,7 +39,8 @@ class ScanPipelineIntegrationTest {
     }
 
     @Test
-    fun scanPipeline_fromBitmapToRoom_persistsCorrectData() = runBlocking {
+    fun scanPipeline_fromBitmapToRoom_persistsCorrectData() =
+        runBlocking {
         // 1. Prepare a test bitmap (e.g., a green square to represent a healthy leaf)
         val bitmap = Bitmap.createBitmap(224, 224, Bitmap.Config.ARGB_8888).apply {
             eraseColor(Color.GREEN)

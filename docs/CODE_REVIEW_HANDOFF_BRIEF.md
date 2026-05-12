@@ -67,7 +67,7 @@ Open items:
 
 - Certificate pinning is documented but not yet active
 - Storage permission scope should be re-reviewed by API level
-- Ktlint is configured as advisory (non-blocking)
+- Ktlint is configured as blocking (enforcing)
 
 ## 6) Validation status (latest)
 
@@ -84,7 +84,7 @@ Outcome:
 - Build: pass
 - Unit tests: pass
 - Debug APK assembly: pass
-- Ktlint task: pass (with advisory configuration)
+- Ktlint task: pass (configured as blocking)
 
 ## 7) Files a reviewer should inspect first
 
@@ -111,4 +111,3 @@ Outcome:
 1. Backend persistence strategy for Community/TreatmentTracker
 2. OutbreakMap map-rendering requirements vs current card-based implementation
 3. End-to-end UI QA matrix (small/phone/foldable/tablet, portrait/landscape, 100/130/150% font scale)
-4. Transition ktlint from advisory to blocking after baseline cleanup

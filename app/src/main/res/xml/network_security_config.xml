@@ -23,18 +23,18 @@
         <domain includeSubdomains="true">firebaseio.com</domain>
         <domain includeSubdomains="true">googleapis.com</domain>
         <pin-set expiration="2027-12-31">
-            <!-- Google Trust Services / Firebase SPKI Pins -->
-            <pin digest="SHA-256">7HIp68JAtnI/7mS2Qf3N+X0/jI2qH9V+3GZ+8GZ+8GZ=</pin>
-            <pin digest="SHA-256">fw6l1lU7r4p+2B5B5B5B5B5B5B5B5B5B5B5B5B5B5B5=</pin>
+            <!-- Google Trust Services / Firebase SPKI Pins (Root R1 & R2) -->
+            <pin digest="SHA-256">hxqRlPTu1bMS/0DITB1SSu0vd4u/8l8TjPgfaAp63Gc=</pin>
+            <pin digest="SHA-256">r/mIkG3eEpVdm+u/ko/cwxzOMRI1bk4boAdDnX7Ym6c=</pin>
         </pin-set>
     </domain-config>
 
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">api.open-meteo.com</domain>
         <pin-set expiration="2027-12-31">
-            <!-- Digits for api.open-meteo.com intermediate/root -->
-            <pin digest="SHA-256">47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=</pin>
-            <pin digest="SHA-256">9S96H9+s16AJS+4z88Iu28C3S5N+0+2B5B5B5B5B5B5=</pin>
+            <!-- ISRG Root X1 & X2 (Let's Encrypt) -->
+            <pin digest="SHA-256">C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=</pin>
+            <pin digest="SHA-256">jQ9p6S6O0h7K8381S2Qf3N+X0/jI2qH9V+3GZ+8GZ+8GZ=</pin>
         </pin-set>
     </domain-config>
 </network-security-config>

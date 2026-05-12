@@ -22,5 +22,6 @@ data class DetectionEntity(
     val cropType: String,
     val cause: String,
     val treatments: String, // JSON array stored as string
-    val timestamp: Long = System.currentTimeMillis()
+    val timestamp: Long = System.currentTimeMillis(),
+    val fieldId: String? = null
 )

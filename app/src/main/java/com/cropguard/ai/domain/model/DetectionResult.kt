@@ -7,6 +7,7 @@ data class DetectionResult(
     val diseaseLabel: String,
     val displayName: String,
     val confidence: Float,
+    val severity: String = ScanSeverity.UNCLEAR,
     val isHealthy: Boolean,
     val cropType: String,
     val cause: String,

@@ -28,6 +28,14 @@ sealed class NavRoute(val route: String) {
         fun createRoute(confidence: Float, imagePath: String) =
             "low_confidence/$confidence/${android.net.Uri.encode(imagePath)}"
     }
+    object BatchAnalysing : NavRoute("batch_analysing/{imagePaths}") {
+        fun createRoute(imagePaths: List<String>) =
+            "batch_analysing/${android.net.Uri.encode(imagePaths.joinToString("|"))}"
+    }
+    object BatchResult : NavRoute("batch_result/{detectionIds}") {
+        fun createRoute(detectionIds: List<Int>) =
+            "batch_result/${detectionIds.joinToString(",")}"
+    }
     
     // History & Information
     object History : NavRoute("history")

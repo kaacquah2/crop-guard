@@ -37,4 +37,7 @@ interface DetectionDao {
 
     @Query("SELECT COUNT(*) FROM detections WHERE userId = :userId OR userId = :fallbackId")
     fun getCount(userId: String, fallbackId: String): Flow<Int>
+
+    @Query("SELECT * FROM detections WHERE fieldId = :fieldId ORDER BY timestamp DESC")
+    fun getByField(fieldId: String): Flow<List<DetectionEntity>>
 }

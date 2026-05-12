@@ -23,6 +23,9 @@ class CommunityRepositoryImpl @Inject constructor(
             .map { list -> list.map { it.toDomain() } }
 
     override suspend fun addPost(userId: String, post: CommunityPost) {
+        if (userId == "guest") {
+            throw SecurityException("Guest accounts cannot post to the community")
+        }
         communityDao.insert(
             CommunityPostEntity(
                 id = post.id,
@@ -31,8 +34,10 @@ class CommunityRepositoryImpl @Inject constructor(
                 title = post.title,
                 body = post.body,
                 tag = post.tag,
-                createdAtMillis = System.currentTimeMillis(),
+                createdAtMillis = post.timestampMs,
                 synced = false,
+                imageUri = post.imageUri,
+                expertResponse = post.expertResponse
             ),
         )
     }
@@ -50,6 +55,7 @@ class CommunityRepositoryImpl @Inject constructor(
                 tag = "Tomato",
                 createdAtMillis = now - 86_400_000L,
                 synced = false,
+                expertResponse = "Ensure proper spacing between plants to improve air circulation. Apply copper-based fungicide if spotting continues."
             ),
             CommunityPostEntity(
                 id = "seed_p2",
@@ -70,5 +76,8 @@ class CommunityRepositoryImpl @Inject constructor(
         title = title,
         body = body,
         tag = tag,
+        timestampMs = createdAtMillis,
+        imageUri = imageUri,
+        expertResponse = expertResponse
     )
 }

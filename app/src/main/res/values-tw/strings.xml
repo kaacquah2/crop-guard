@@ -1,31 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CropGuard</string>
-    <string name="app_tagline">Hwe wo nnobae yiedie ho. Eye adwuma a entia intanet.</string>
+    <string name="app_tagline">Hunu wo nnobae yiedie ho ntɛm pa ara. Ɛyɛ adwuma a ɛnhia intanɛt.</string>
 
     <!-- Navigation -->
     <string name="nav_home">Fie</string>
-    <string name="nav_scan">Hwe mu</string>
-    <string name="nav_history">Abakosem</string>
+    <string name="nav_scan">Hwɛ mu</string>
+    <string name="nav_history">Abakɔsɛm</string>
     <string name="nav_settings">Mpanyinnsiesie</string>
-    <string name="nav_profile">Mepa ho asem</string>
-    <string name="common_back">San ko akyi</string>
-    <string name="common_retry">San hwe mu bio</string>
+    <string name="nav_profile">Mepa ho asɛm</string>
+    <string name="common_back">San kɔ akyi</string>
+    <string name="common_retry">San hwɛ mu bio</string>
     <string name="common_ok">Yiw</string>
     <string name="common_cancel">Twia mu</string>
+    <string name="common_select">Fa nea wopɛ</string>
     <string name="common_share">Kyɛ</string>
     <string name="common_close">To mu</string>
 
     <!-- Onboarding -->
     <string name="onboarding_skip">Twa mu</string>
     <string name="onboarding_get_started">Hyɛ aseɛ</string>
-    <string name="onboarding_start">Hyɛ adwuma ase</string>
+    <string name="onboarding_start">Hyɛ CropGuard adwuma ase</string>
     <string name="onboarding_title_1">CropGuard</string>
-    <string name="onboarding_body_1">Hwe wo nnobae yiedie ho. Eye adwuma a entia intanet.</string>
-    <string name="onboarding_title_2">Fa wo fon no fua wo nhaban</string>
-    <string name="onboarding_body_2">Fa wo fon no kyerɛ nhaban a ɛnyɛ. CropGuard bɛkyerɛ wo yadeɛ a ɛwom ne nea ɛsɛ sɛ woyɛ.</string>
+    <string name="onboarding_body_1">Hunu wo nnobae yadeɛ ho ntɛm pa ara. Ɛyɛ adwuma a ɛnhia intanɛt.</string>
+    <string name="onboarding_title_2">Fa wo fɔn no fua wo nhaban</string>
+    <string name="onboarding_body_2">Fa wo fɔn no kyerɛ nhaban a ɛnyɛ yie biara. CropGuard bɛkyerɛ wo yadeɛ a ɛwom ne nea ɛsɛ sɛ woyɛ.</string>
     <string name="onboarding_title_3">Hunu nea ɛwom ntɛm</string>
-    <string name="onboarding_body_3">Hunu yadeɛ no din, sɛnea AI no gye di, ne nnuru a ɛsɛ sɛ wode gu so.</string>
+    <string name="onboarding_body_3">Hunu yadeɛ no din, sɛnea AI no gye di, ne nnuru a ɛsɛ sɛ wode gu so pɛpɛɛpɛ.</string>
+
+    <!-- Auth -->
+    <string name="auth_login_title">Akwaaba bio</string>
+    <string name="auth_login_subtitle">Wura wo CropGuard account mu</string>
+    <string name="auth_login_button">Login</string>
+    <string name="auth_register_title">Bue Account</string>
+    <string name="auth_register_subtitle">Hyɛ aseɛ bɔ wo nnobaeɛ ho ban ɛnnɛ</string>
+    <string name="auth_register_button">Sign Up</string>
+    <string name="auth_forgot_password">Wo werɛ afi wo password?</string>
+    <string name="auth_continue_google">Fa Google toaso</string>
+    <string name="auth_continue_guest">Fa Guest toaso</string>
+    <string name="auth_no_account">Wunni account?</string>
+    <string name="auth_error_invalid_email">Mepa wo kyɛw fa email a ɛyɛ yie</string>
+    <string name="auth_error_password_short">Password no nnya nkyerɛwee nwɔtwe</string>
+    <string name="auth_error_required_field">Ɛsɛ sɛ wohyɛ ha ma</string>
+    <string name="auth_error_terms_required">Ɛsɛ sɛ wogye mmara ne ankonam ho asɛm no tom</string>
+    <string name="auth_error_wrong_password">Password no nyɛ yie. San bɔ bio.</string>
+    <string name="auth_error_user_not_found">Yɛnhunu account biara a ɛde saa email yi.</string>
+    <string name="auth_error_account_disabled">Yɛagyae saa account yi adwuma. Mepa wo kyɛw frɛ mmoa kuo no.</string>
+    <string name="auth_error_network">Intanɛt mframa no nyɛ yie. San hwɛ bio.</string>
+    <string name="auth_password_strength_weak">Ɛnyɛ den</string>
+    <string name="auth_password_strength_medium">Ɛyɛ kakra</string>
+    <string name="auth_password_strength_strong">Ɛyɛ den pa ara</string>
+    <string name="auth_password_strength_label">%1$s denyɛ</string>
+    <string name="auth_biometrics_title">Fa wo nsa kyerɛwee</string>
+    <string name="auth_biometrics_subtitle">Fa wo nsa nkyerɛwee wura mu</string>
+    <string name="auth_terms_checkbox_prefix">Megye </string>
+    <string name="auth_terms_checkbox_and">ne</string>
+    <string name="auth_has_account">Woatam account dedaw?</string>
+    <string name="auth_sign_in">Login</string>
 
     <!-- Home -->
     <string name="home_welcome">Akwaaba</string>
@@ -34,29 +65,45 @@
     <string name="home_what_to_do">Dɛn na wopɛ sɛ woyɛ?</string>
     <string name="home_scan_now">Hwɛ nhaban mu seesei</string>
     <string name="home_gallery">Mfonini fie</string>
-    <string name="home_history">Abakosem</string>
+    <string name="home_history">Abakɔsɛm</string>
     <string name="home_recent_scans">Nnwansa yi hwehwɛmu</string>
-    <string name="home_see_all">Hwɛ abakosem nyinaa →</string>
-    <string name="home_farm_health">Mfuo yiedie</string>
-    <string name="home_achievements_button">Hwɛ wo mpaninfoɔ abasobɔdeɛ</string>
+    <string name="home_see_all">Hwɛ abakɔsɛm nyinaa →</string>
+    <string name="home_stats_total_label">Hwehwɛmu nyinaa</string>
+    <string name="home_stats_healthy_label">Ɛyɛ</string>
+    <string name="home_stats_diseased_label">Yadeɛ wom</string>
+    <string name="home_farm_health">Mfuo yiedie score</string>
+    <string name="home_achievements_button">Hwɛ abasobɔdeɛ</string>
+
+    <!-- Achievements -->
+    <string name="achievements_title">Abasobɔdeɛ</string>
+    <string name="achievements_subtitle">Nya abasobɔdeɛ berɛ a worehwɛ wo nnobaeɛ mu</string>
+    <string name="achievements_unlocked_label">Woanya badges %1$d wɔ %2$s mu</string>
+    <string name="achievements_back">San kɔ akyi</string>
+    <string name="achievements_unlock_status">Woanya bi</string>
 
     <!-- Scanner -->
-    <string name="scanner_title">Hwe nhaban no mu</string>
-    <string name="scanner_subtitle">Siesie wo fon no firi nhaban no ho kakra</string>
-    <string name="scanner_tips_title">Okwannyare a eye</string>
-    <string name="scanner_tip_1">Fa nhaban no to hɔ yie ma kanea mmra so</string>
+    <string name="scanner_title">Hwɛ nhaban no mu</string>
+    <string name="scanner_subtitle">Fa fɔn no si nhaban no so 20–30 cm</string>
+    <string name="scanner_tips_title">Afutuo a ɛbɛma woahunu yie</string>
+    <string name="scanner_tip_1">Ma nhaban no nna hɔ yie na kanea mmra so</string>
     <string name="scanner_tip_2">Ma nhaban no nyinaa mfiri mfonini no mu</string>
-    <string name="scanner_tip_3">Hwɛ yie na mfonini no mma sum mu</string>
-    <string name="scanner_permission_rationale">CropGuard hia kwan sɛ ɔbɛhunu wo kwan kwan na wakyerɛ wo nhaban no yiedie. Wo mfonini bɛtena wo fon no mu.</string>
+    <string name="scanner_tip_3">Hwɛ yie na mfonini no mma sum mu anaa ɛnhinhim</string>
+    <string name="scanner_gallery_button">Fa mfonini firi gallery</string>
+    <string name="scanner_permission_rationale">CropGuard hia kwan sɛ ɔbɛfa mfonini de ahwɛ wo nnobae nhaban mu. Wo mfonini bɛtena wo fɔn no mu.</string>
     <string name="scanner_permission_allow">Ma kwan</string>
     <string name="scanner_permission_not_now">Ɛnyɛ seesei</string>
-    
+    <string name="scanner_permission_denied">Kwan a yɛde bɛfa mfonini no nyɛ yie. Mepa wo kyɛw kɔ Settings na kɔma kwan.</string>
+    <string name="scanner_open_settings">Kɔ Settings</string>
+
     <!-- Analysing -->
     <string name="analysing_title">Yerehwe mu...</string>
-    <string name="analysing_subtitle">Mma wo fon no nnhinhim</string>
+    <string name="analysing_subtitle">Mma wo fɔn no nnhinhim</string>
     <string name="analysing_running">AI no rehwe mu</string>
-    <string name="analysing_duration">Eye adwuma sima mmienu anaa mmiensa</string>
+    <string name="analysing_duration">Ɛyɛ adwuma sima mmienu anaa mmiensa</string>
     <string name="analysing_processing">Yerehwe mfonini no mu...</string>
+    <string name="analysing_almost_done">Yɛreawie seesei...</string>
+    <string name="analysing_taking_long">Ɛregye berɛ kakra...</string>
+    <string name="analysing_error">Mfomsoɔ bi aba. Mepa wo kyɛw san hwɛ bio.</string>
 
     <!-- Result -->
     <string name="result_disease_title">Yahu yadeɛ bi</string>
@@ -64,27 +111,134 @@
     <string name="result_what_to_do">Nea ɛsɛ sɛ woyɛ</string>
     <string name="result_ai_confidence">AI no ahotosoɔ</string>
     <string name="result_save">Sie nea ɛbae</string>
-    <string name="result_scan_again">San hwe mu bio</string>
-    <string name="result_healthy_title">Nhaban yi ye!</string>
-    <string name="result_healthy_badge">Eye</string>
-    <string name="result_healthy_body">Wo nnobae nhaban yi kyerɛ sɛ ɛyɛ.</string>
-    <string name="result_low_conf_title">Yentu kumi yie</string>
+    <string name="result_scan_again">San hwɛ mu bio</string>
+    <string name="result_scan_another">San hwɛ foforɔ mu</string>
+    <string name="result_disclaimer">Eyi yɛ AI adwuma. Hu okuafoɔ panin bi sɛ yadeɛ no dɔɔso a.</string>
+    <string name="result_healthy_title">Nhaban yi hwɛ yɛ yie!</string>
+    <string name="result_healthy_label">Yɛanhunu yadeɛ biara</string>
+    <string name="result_healthy_badge">Ɛyɛ</string>
+    <string name="result_healthy_body">Wo nnobae nhaban yi kyerɛ sɛ ɛyɛ yie pa ara.</string>
+    <string name="result_healthy_tips_title">Ma wo nnobaeɛ ntɛna yie</string>
+    <string name="result_low_conf_title">Yɛantumi anhunu yie</string>
+    <string name="result_low_conf_subtitle">Mfonini no nna hɔ yie</string>
     <string name="result_low_conf_body">AI no ahotosoɔ yɛ %1$d%% pɛ. Ebɛyɛ sɛ ɛnyɛ nnobae nhaban anaa mfonini no nyɛ yie.</string>
+    <string name="result_low_conf_guidance">Hwɛ yie na nhaban no nyinaa mfiri mfonini no mu, na kanea mmra so yie.</string>
     <string name="result_try_again">San yɛ bio</string>
+    <string name="result_choose_gallery">Yi firi gallery</string>
+    <string name="result_low_conf_badge">Yɛnnye nni pa ara</string>
+    <string name="result_loading">Yerepɛ nea ɛbae...</string>
+    <string name="result_tts_healthy">Wo nnobae nhaban yi kyerɛ sɛ ɛyɛ yie pa ara.</string>
+    <string name="result_tts_diseased">Yahu yadeɛ a yɛfrɛ no %1$s. AI no ahotosoɔ yɛ %2$d percent.</string>
+
+    <!-- History -->
+    <string name="history_title">Abakɔsɛm</string>
+    <string name="history_subtitle">Wo hwehwɛmu a atwam nyinaa</string>
+    <string name="history_filter_all">Ne nyinaa</string>
+    <string name="history_filter_diseased">Yadeɛ wom</string>
+    <string name="history_filter_healthy">Ɛyɛ</string>
+    <string name="history_empty_title">Wunnya nyɛɛ hwehwɛmu biara</string>
+    <string name="history_empty_body">Hyɛ aseɛ hwɛ wo nhaban mu seesei.</string>
+    <string name="history_scan_leaf">Hwɛ nhaban mu</string>
+    <string name="history_confidence">Ahotosoɔ: %1$d%%</string>
 
     <!-- Settings -->
     <string name="settings_title">Mpanyinnsiesie</string>
-    <string name="settings_subtitle">Sɛnea wopɛ sɛ app no yɛ adwuma</string>
-    <string name="settings_display">Hwɛ kwan</string>
+    <string name="settings_subtitle">App no mpanyinnsiesie</string>
+    <string name="settings_display">Sɛnea ɛbɛda adi</string>
+    <string name="settings_language">App Kasa</string>
+    <string name="settings_language_select">Yi Kasa</string>
     <string name="settings_large_text">Nkyerɛwee akɛseɛ</string>
     <string name="settings_show_confidence">Kyerɛ ahotosoɔ score</string>
     <string name="settings_model_data">AI ne Data</string>
-    <string name="settings_clear_history">Popa abakosem nyinaa</string>
-    <string name="settings_clear_confirm_title">Popa abakosem nyinaa?</string>
+    <string name="settings_model_version">AI version</string>
+    <string name="settings_model_value">MobileNetV2 — v1.0.0</string>
+    <string name="settings_model_status">Eye seesei</string>
+    <string name="settings_model_check">Hwɛ sɛ updates bi wɔ hɔ</string>
+    <string name="settings_supported_crops">Nnobaeɛ a yɛgye tom</string>
+    <string name="settings_crops_value">Aburoɔ, Tomato, Ntomo, Apple, Grape, ne afoforɔ 14</string>
+    <string name="settings_clear_history">Popa abakɔsɛm nyinaa</string>
+    <string name="settings_clear_confirm_title">Popa abakɔsɛm nyinaa?</string>
     <string name="settings_clear_confirm_body">Wo hwehwɛmu nyinaa bɛyera afebɔɔ.</string>
     <string name="settings_clear_confirm_yes">Popa</string>
     <string name="settings_clear_confirm_no">Twia mu</string>
+    <string name="settings_about">Ho nsɛm</string>
+    <string name="settings_about_app">CropGuard ho nsɛm</string>
+    <string name="settings_disclaimer_label">Nkakyerɛ</string>
+    <string name="settings_about_value">Version 1.0.0 · Yɛyɛ maa akuafoɔ</string>
+    <string name="settings_disclaimer">AI adwuma nko ara — ɛnyɛ okuafoɔ panin bi nkyerɛkyerɛ.</string>
+    <string name="settings_privacy_policy">Ankonam ho nsɛm</string>
+    <string name="settings_terms_of_service">Mmara ne akwankyerɛ</string>
+    <string name="legal_privacy_policy_title">Ankonam ho nsɛm</string>
+    <string name="legal_terms_of_service_title">Mmara ne akwankyerɛ</string>
 
+    <!-- Profile -->
+    <string name="profile_pro_farmer">Okuafoɔ Titire</string>
+    <string name="profile_pro_farmer_details">Woabɛyɛ Okuafoɔ Titire ɛfiri sɛ worehwɛ wo nnobaeɛ mu yie daa.</string>
+    <string name="profile_pro_farmer_badge_subtitle">Account a yɛahu</string>
+    <string name="profile_farm_label">Mfuo Din</string>
+    <string name="profile_location_crops_line">%1$s · Nuro %2$s</string>
+    <string name="profile_stat_scans">Hwehwɛmu</string>
+    <string name="profile_stat_health_score">Yiedie Score</string>
+    <string name="profile_stat_diseases_caught">Yadeɛ a yɛahu</string>
+    <string name="profile_lifetime_stats">ABAKƆSƐM NYINAA</string>
+    <string name="profile_section_account">ACCOUNT</string>
+    <string name="profile_section_preferences">NEA WOPƐ</string>
+    <string name="profile_edit_profile">Sesa Profile</string>
+    <string name="profile_privacy_security">Ankonam ne Banbɔ</string>
+    <string name="profile_disease_alerts">Yadeɛ Nkakyerɛ</string>
+    <string name="profile_offline_mode">Offline Mode</string>
+    <string name="profile_high_quality_scan">Hwehwɛmu pa ara</string>
+    <string name="profile_sign_out">Firi mu</string>
+    <string name="profile_disease_library">Yadeɛ Nwoma Fie</string>
+
+    <!-- Edit Profile -->
+    <string name="edit_profile_title">Sesa Profile</string>
+    <string name="edit_profile_subtitle">Sesa wo mfuo ho nsɛm</string>
+    <string name="edit_profile_change_photo">Sesa Mfonini</string>
+    <string name="edit_profile_farmer_name">Okuafoɔ Din</string>
+    <string name="edit_profile_placeholder_name">Bɔ wo din nyinaa</string>
+    <string name="edit_profile_account_email">Email Address</string>
+    <string name="edit_profile_email_read_only">Wuntumi nsesa Email</string>
+    <string name="edit_profile_contact_phone">Fɔn Nɔma</string>
+    <string name="edit_profile_placeholder_phone">Bɔ wo fɔn nɔma</string>
+    <string name="edit_profile_farm_name">Mfuo Din</string>
+    <string name="edit_profile_placeholder_farm">Bɔ wo mfuo din</string>
+    <string name="edit_profile_farm_location">Mfuo no wɔ he</string>
+    <string name="edit_profile_placeholder_location">Manso, Mantam, anaa Kuraa</string>
+    <string name="edit_profile_crops_grown">Nnobaeɛ a ɛwɔ so</string>
+    <string name="edit_profile_add_crop">Fa bi to so</string>
+    <string name="edit_profile_new_crop_hint">e.g. Bankye, Cocoa</string>
+    <string name="edit_profile_save">Sie nsakraeɛ no</string>
+    <string name="accessibility_profile_avatar">Profile mfonini</string>
+    <string name="accessibility_confidence_bar">AI ahotosoɔ: %1$d percent</string>
+    <string name="accessibility_farm_health_score">Mfuo yiedie score: %1$d percent wɔ nda 30 a atwam no mu</string>
+    <string name="accessibility_back">Back button</string>
+    <string name="accessibility_share">Share button</string>
+    <string name="accessibility_settings">Settings button</string>
+    <string name="accessibility_camera">Camera</string>
+    <string name="accessibility_gallery">Gallery</string>
+    <string name="accessibility_expand">Hwɛ mu yie</string>
+
+    <!-- Advanced Features -->
+    <string name="feature_community_title">Akuafoɔ Mpɔtam</string>
+    <string name="feature_treatment_title">Nnuru Ho Nsɛm</string>
+    <string name="feature_outbreak_map_title">Yadeɛ Trɛw Mfonini</string>
+    <string name="disease_library_title">Yadeɛ Nwoma Fie</string>
+    <string name="disease_library_subtitle">Sua nnobae yadeɛ a ɛtaa ba Ghana ha ho asɛm</string>
+    
+    <string name="community_post_label">DƐN NA ƐWƆ WO ADWENE MU?</string>
+    <string name="community_post_placeholder">Kyɛ wo nnobaeɛ ho nsɛm seesei…</string>
+    <string name="community_post_button">Post Update</string>
+    
+    <string name="treatment_empty_title">Wunni nnuru adwuma biara</string>
+    <string name="treatment_empty_body">Hwɛ nhaban a ɛyare mu na hyɛ aseɛ hwɛ sɛnea wobɛsa no yadeɛ wɔ ha.</string>
+    
+    <string name="outbreak_empty_title">Yadeɛ biara ntrɛwee</string>
+    <string name="outbreak_empty_body">Anigyeɛ asɛm! Yɛanhunu yadeɛ kɛseɛ biara a ɛretrɛw wɔ wo mantam mu seesei.</string>
+    <string name="outbreak_map_summary">Yadeɛ a ɛwɔ wo mpɔtam ho nsɛm</string>
+    <string name="outbreak_map_hint">Map bɛba update a ɛdi hɔ no mu</string>
+    <string name="outbreak_case_count">Yahu bi %1$d · %2$s risk</string>
+    
     <!-- Notifications -->
     <string name="notification_channel_reminders">Nkakyerɛ ne nnuru ho</string>
     <string name="notification_channel_reminders_desc">Nkakyerɛ a ɛbɛma woahu sɛnea wo nnobae yadeɛ reko</string>
@@ -95,17 +249,25 @@
     <string name="notification_reminder_body_day3">Adu nda mmiensa. San hwe wo %1$s nhaban mu na hunu sɛnea ɛregye hɔ.</string>
     <string name="notification_reminder_body_day7">Nda nson atwam. San hwe wo nhaban mu na hunu sɛ %1$s no agyae.</string>
 
+    <!-- Security -->
+    <string name="security_root_detected_title">Banbɔ ho nkakyerɛ</string>
+    <string name="security_root_detected_body">Wo fɔn yi ayɛrooted anaa yɛasɛe mu banbɔ. CropGuard bɛtumi agyae adwuma bi kakra na wo data anyɛra.</string>
+
+    <!-- Errors -->
+    <string name="error_unexpected">Mfomsoɔ bi aba a yɛnhwɛ kwan. San hwɛ bio.</string>
+    <string name="error_no_internet">Intanɛt mframa biara nni hɔ. Yeredi adwuma a intanɛt nni mu.</string>
+
     <!-- Daily Tips -->
     <string-array name="daily_tips">
-        <item>Hwɛ wo mmoatia nhaban no nnawotwe biara.</item>
-        <item>Gu nsuo wo tomato ase, mma enka nhaban no.</item>
-        <item>Yi nhaban a eye akokɔsredeɛ no firi ho ntɛm.</item>
-        <item>Sesa wo nnobaeɛ afe biara na yadeɛ amba asase no mu.</item>
-        <item>Hwɛ nhaban no akyi — yadeɛ pii hyɛ aseɛ firi hɔ.</item>
-        <item>Anɔpa ntɛm ne berɛ a ɛye pa ara sɛ wode nnuru bɛgu so.</item>
-        <item>Ma tomato nsa nsuo pii wɔ n'ase mma yadeɛ ambra so.</item>
-        <item>Asase pa na ɛma nnobaeɛ pa — hwɛ wo mfuom yie.</item>
-        <item>Ma wo mmoatia nnyina hɔ yie na mframa mfa mu.</item>
-        <item>Wotwa nnobaeɛ wie a, hyɛ nhaban a ayɛ nnyareɛ no gya.</item>
+        <item>Hwɛ aburoo nhaban no nnawotwe biara — hwehwɛ fitaa biara a ɛwom.</item>
+        <item>Gu nsuo wo tomato ase, mma enka nhaban no sɛnea ɛbɛyɛ na yadeɛ ammba.</item>
+        <item>Yi nhaban a eye akokɔsredeɛ no firi ntomo ho ntɛm sɛnea ɛbɛyɛ na yadeɛ ammtrɛ.</item>
+        <item>Sesa wo nnobaeɛ afe biara na yadeɛ ammba asase no mu kɛse.</item>
+        <item>Hwɛ nhaban no akyi — yadeɛ pii hyɛ aseɛ firi hɔ na ɛkɔ so.</item>
+        <item>Anɔpa ntɛm ne berɛ a ɛye pa ara sɛ wode nnuru bɛgu wo nnobaeɛ so.</item>
+        <item>Ma tomato nsa nsuo pii wɔ n'ase mma yadeɛ ambra nhaban no so.</item>
+        <item>Asase pa na ɛma nnobaeɛ pa — hwɛ wo mfuom asase pH yie.</item>
+        <item>Ma aburoo no nnyina hɔ yie na mframa mfa mu na nsuo ammkɔ so kɛse.</item>
+        <item>Wotwa nnobaeɛ wie a, hyɛ nhaban a ayɛ nnyareɛ no gya — mfa nyɛ dɔteɛ.</item>
     </string-array>
 </resources>

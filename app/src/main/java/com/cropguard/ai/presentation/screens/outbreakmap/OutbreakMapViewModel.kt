@@ -3,7 +3,7 @@ package com.cropguard.ai.presentation.screens.outbreakmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cropguard.ai.domain.model.ScanResult
-import com.cropguard.ai.domain.repository.SettingsRepository
+import com.cropguard.ai.domain.usecase.settings.ObserveOfflineModeUseCase
 import com.cropguard.ai.domain.usecase.connectivity.ObserveNetworkConnectivityUseCase
 import com.cropguard.ai.domain.usecase.scan.GetScanHistoryUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -26,6 +26,7 @@ data class OutbreakHotspot(
 
 data class OutbreakMapUiState(
     val hotspots: List<OutbreakHotspot> = emptyList(),
+    val selectedRegion: String? = null,
     val isLoading: Boolean = true,
     val errorMessage: String? = null,
     val isOffline: Boolean = false,
@@ -35,10 +36,14 @@ data class OutbreakMapUiState(
 class OutbreakMapViewModel @Inject constructor(
     private val getScanHistoryUseCase: GetScanHistoryUseCase,
     private val observeNetworkConnectivityUseCase: ObserveNetworkConnectivityUseCase,
-    private val settingsRepository: SettingsRepository,
+    private val observeOfflineModeUseCase: ObserveOfflineModeUseCase,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(OutbreakMapUiState())
     val uiState: StateFlow<OutbreakMapUiState> = _uiState.asStateFlow()
+
+    fun onRegionSelected(region: String) {
+        _uiState.update { it.copy(selectedRegion = if (it.selectedRegion == region) null else region) }
+    }
 
     init {
         viewModelScope.launch {
@@ -64,7 +69,7 @@ class OutbreakMapViewModel @Inject constructor(
         viewModelScope.launch {
             combine(
                 observeNetworkConnectivityUseCase(),
-                settingsRepository.observeOfflineMode(),
+                observeOfflineModeUseCase(),
             ) { isOnline, offlinePref ->
                 !isOnline || offlinePref
             }.collect { offline ->

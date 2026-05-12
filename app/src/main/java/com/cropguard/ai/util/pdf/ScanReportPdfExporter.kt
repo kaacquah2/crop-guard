@@ -35,7 +35,58 @@ class ScanReportPdfExporter(
         )
     }
 
-    private fun exportToFile(scan: ScanResult, file: File) {
+    fun exportMonthlyReport(detections: List<com.cropguard.ai.domain.model.DetectionResult>): Uri {
+        val fileName = "monthly_report_${System.currentTimeMillis()}.pdf"
+        val file = File(context.filesDir, fileName)
+        
+        val document = PdfDocument()
+        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+        val page = document.startPage(pageInfo)
+        val canvas = page.canvas
+        val paint = android.graphics.Paint().apply { isAntiAlias = true; textSize = 12f }
+        val titlePaint = android.graphics.Paint().apply { isAntiAlias = true; textSize = 18f; isFakeBoldText = true }
+        
+        var y = 72f
+        canvas.drawText("CropGuard AI - Monthly Scan Summary", 72f, y, titlePaint)
+        y += 40f
+        
+        canvas.drawText("Total Scans: ${detections.size}", 72f, y, paint)
+        y += 20f
+        val healthy = detections.count { it.isHealthy }
+        canvas.drawText("Healthy Scans: $healthy", 72f, y, paint)
+        y += 20f
+        canvas.drawText("Diseased Scans: ${detections.size - healthy}", 72f, y, paint)
+        y += 40f
+        
+        canvas.drawText("Breakdown by Crop:", 72f, y, titlePaint.apply { textSize = 14f })
+        y += 24f
+        detections.groupBy { it.cropType }.forEach { (crop, list) ->
+            canvas.drawText("$crop: ${list.size} scans", 72f, y, paint)
+            y += 18f
+        }
+        y += 22f
+        
+        canvas.drawText("Most Frequent Diseases:", 72f, y, titlePaint)
+        y += 24f
+        detections.filter { !it.isHealthy }
+            .groupBy { it.displayName }
+            .mapValues { it.value.size }
+            .toList()
+            .sortedByDescending { it.second }
+            .take(5)
+            .forEach { (disease, count) ->
+                canvas.drawText("$disease: $count occurrences", 72f, y, paint)
+                y += 18f
+            }
+
+        document.finishPage(page)
+        FileOutputStream(file).use { out -> document.writeTo(out) }
+        document.close()
+        
+        return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+    }
+
+    private fun exportToFile(scan: com.cropguard.ai.domain.model.ScanResult, file: File) {
         val document = PdfDocument()
         val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
         val page = document.startPage(pageInfo)

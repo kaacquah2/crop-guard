@@ -35,6 +35,9 @@ data class CropGuardColors(
     val BadgeDiseasedBg: Color,
     val BadgeHealthyBg: Color,
     val BadgeWarningBg: Color,
+    val SeverityEarly: Color,
+    val SeverityModerate: Color,
+    val SeveritySevere: Color,
     val isDark: Boolean
 )
 
@@ -68,6 +71,9 @@ object CropGuardPalette {
         BadgeDiseasedBg = Color(0xFFFFF0F0),
         BadgeHealthyBg = Color(0xFFF0F9EB),
         BadgeWarningBg = Color(0xFFFDF5E4),
+        SeverityEarly = Color(0xFFEF9F27),
+        SeverityModerate = Color(0xFFE67E22),
+        SeveritySevere = Color(0xFFE24B4A),
         isDark = false
     )
 
@@ -100,6 +106,9 @@ object CropGuardPalette {
         BadgeDiseasedBg = Color(0xFF331A1A),
         BadgeHealthyBg = Color(0xFF1B2B13),
         BadgeWarningBg = Color(0xFF2E2413),
+        SeverityEarly = Color(0xFFFFB74D),
+        SeverityModerate = Color(0xFFFB8C00),
+        SeveritySevere = Color(0xFFEF5350),
         isDark = true
     )
 }

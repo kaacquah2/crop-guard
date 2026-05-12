@@ -32,11 +32,11 @@ class HomeScreenScreenshotTest {
                     state = HomeUiState.Success(
                         farmName = "Test Farm",
                         healthScore = 0.85f,
-                        recentScans = emptyList()
+                        recentScans = emptyList(),
                     ),
                     onScanClick = {},
                     onViewHistory = {},
-                    onViewOutbreakMap = {}
+                    onViewOutbreakMap = {},
                 )
             }
         }
@@ -52,11 +52,11 @@ class HomeScreenScreenshotTest {
                     state = HomeUiState.Success(
                         farmName = "Test Farm",
                         healthScore = 0.85f,
-                        recentScans = emptyList()
+                        recentScans = emptyList(),
                     ),
                     onScanClick = {},
                     onViewHistory = {},
-                    onViewOutbreakMap = {}
+                    onViewOutbreakMap = {},
                 )
             }
         }
@@ -73,11 +73,11 @@ class HomeScreenScreenshotTest {
                     state = HomeUiState.Success(
                         farmName = "Test Farm",
                         healthScore = 0.85f,
-                        recentScans = emptyList()
+                        recentScans = emptyList(),
                     ),
                     onScanClick = {},
                     onViewHistory = {},
-                    onViewOutbreakMap = {}
+                    onViewOutbreakMap = {},
                 )
             }
         }

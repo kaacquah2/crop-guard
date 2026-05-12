@@ -77,7 +77,48 @@ class ScannerViewModel @Inject constructor(
         _frameQueue.tryEmit(bitmap)
     }
 
+    // ----- Batch Scan -----
+    private val _isBatchMode = MutableStateFlow(false)
+    val isBatchMode: StateFlow<Boolean> = _isBatchMode.asStateFlow()
+
+    private val _capturedImages = MutableStateFlow<List<String>>(emptyList())
+    val capturedImages: StateFlow<List<String>> = _capturedImages.asStateFlow()
+
+    fun toggleBatchMode() {
+        _isBatchMode.value = !_isBatchMode.value
+        if (!_isBatchMode.value) {
+            _capturedImages.value = emptyList()
+        }
+    }
+
+    fun addCapturedImage(path: String) {
+        if (_isBatchMode.value) {
+            _capturedImages.value = _capturedImages.value + path
+        }
+    }
+
+    fun removeImage(path: String) {
+        _capturedImages.value = _capturedImages.value - path
+    }
+
+    fun clearBatch() {
+        _capturedImages.value = emptyList()
+    }
+
     // ----- Utility -----
+    fun saveUriToCache(context: Context, uri: Uri): String? {
+        return try {
+            val inputStream = context.contentResolver.openInputStream(uri)
+            val file = File(context.cacheDir, "gallery_${System.currentTimeMillis()}.jpg")
+            file.outputStream().use { output ->
+                inputStream?.copyTo(output)
+            }
+            file.absolutePath
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     suspend fun saveUriToPersistentStorage(uri: Uri): String? {
         return saveScanImageUseCase(uri)
     }
